@@ -14,7 +14,7 @@
             },
             {
               "nombre": "Programación",
-              "a": "",
+              "a": "pro",
               "corto": "PRO"
             },
             {
@@ -24,7 +24,7 @@
             },
             {
               "nombre": "Lenguajes de marcas y sistemas de gestión de información",
-              "a": "",
+              "a": "lmsgi",
               "corto": "LMSGI"
             },
             {
@@ -139,7 +139,7 @@
             },
             {
               "nombre": "Programación",
-              "a": "",
+              "a": "pro",
               "corto": "PRO"
             },
             {
@@ -149,7 +149,7 @@
             },
             {
               "nombre": "Lenguajes de marcas y sistemas de gestión de información",
-              "a": "",
+              "a": "lmsgi",
               "corto": "LMSGI"
             },
             {
@@ -269,7 +269,7 @@
             },
             {
               "nombre": "Lenguajes de marcas y sistemas de gestión de información",
-              "a": "",
+              "a": "lmsgi",
               "corto": "LMSGI"
             },
             {
