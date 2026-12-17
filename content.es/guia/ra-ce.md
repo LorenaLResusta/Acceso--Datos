@@ -6,8 +6,8 @@ bookToc: true
 
 # Resultados de aprendizaje y criterios de evaluación
 
-> [!IMPORTANT]
-> Los RA y CE de esta página son los del **anexo I del [Real Decreto 450/2010](https://www.boe.es/eli/es/rd/2010/04/16/450)** (título de Técnico Superior en DAM), copiados en `data/curriculo.yaml`. El [Real Decreto 405/2023](https://www.boe.es/eli/es/rd/2023/05/29/405) actualizó el título: las programaciones de los centros valencianos para 2025/26 recogen un **RA5 sobre bases de datos documentales** (en lugar de «nativas XML») y un criterio más en el RA2 sobre **procedimientos almacenados**. La UD05 trabaja las dos cosas (BaseX y MongoDB) y la UD02 incluye procedimientos almacenados, así que los apuntes cubren ambas redacciones. El texto exacto está **pendiente de cotejo** con el BOE consolidado.
+> [!NOTE]
+> Los RA y CE son los del módulo 0486 tal como lo redacta el **[Real Decreto 405/2023](https://www.boe.es/eli/es/rd/2023/05/29/405)**, que actualiza el título de DAM del [Real Decreto 450/2010](https://www.boe.es/eli/es/rd/2010/04/16/450). Están copiados literalmente del BOE en `data/curriculo.yaml`. El real decreto fija 80 horas mínimas (9 ECTS); en la Comunitat Valenciana el módulo tiene **120 horas**.
 
 ## Texto de los RA y CE
 
@@ -34,6 +34,7 @@ bookToc: true
 | RA2 | h | UD02 | 2.5 |
 | RA2 | i | UD02 | 2.4, 2.5 |
 | RA2 | j | UD02 | 2.6 |
+| RA2 | k | UD02 | 2.7 |
 | RA3 | a | UD03 | 3.1 |
 | RA3 | b | UD03 | 3.1 |
 | RA3 | c | UD03 | 3.2, 3.3 |
@@ -49,13 +50,11 @@ bookToc: true
 | RA4 | f | UD04 | 4.4 |
 | RA4 | g | UD04 | 4.4 |
 | RA4 | h | UD04 | tarea del proyecto |
-| RA5 | a | UD05 | 5.1 |
-| RA5 | b | UD05 | 5.1, 5.3 |
-| RA5 | c | UD05 | 5.1, 5.3 |
-| RA5 | d | UD05 | 5.2, 5.4 |
-| RA5 | e | UD05 | 5.2, 5.5 |
-| RA5 | f | UD05 | 5.2, 5.4 |
-| RA5 | g | UD05 | 5.2, 5.4 |
+| RA5 | a | UD05 | 5.1, 5.3 |
+| RA5 | b | UD05 | 5.2, 5.4 |
+| RA5 | c | UD05 | 5.1, 5.2, 5.5 |
+| RA5 | d | UD05 | 5.2, 5.3, 5.4 |
+| RA5 | e | UD05 | 5.2, 5.4 |
 | RA6 | a | UD06 | 6.1 |
 | RA6 | b | UD06 | 6.1 |
 | RA6 | c | UD06 | 6.2 |

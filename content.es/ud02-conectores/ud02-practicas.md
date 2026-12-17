@@ -16,8 +16,8 @@ bookToc: true
 | [2.4 Altas, bajas y cambios sin inyección](#práctica-24--altas-bajas-y-cambios-sin-inyección) | Guiada | ●●○ | 2,5 | RA2: f, i |
 | [2.5 Consultas e informes](#práctica-25--consultas-e-informes) | Guiada | ●●○ | 2,5 | RA2: g, h, i |
 | [2.6 Préstamos concurrentes](#práctica-26--préstamos-concurrentes) | Reto | ●●● | 2,5 | RA2: j |
-| [2.7 Procedimientos almacenados y pool](#práctica-27--procedimientos-almacenados-y-pool) | Autónoma | ●●○ | 2 | RA2: d, h |
-| [Tarea del proyecto · La ludoteca con JDBC](#tarea-del-proyecto--la-ludoteca-con-jdbc) | Proyecto | ●●○ | 0,5 | RA2: d, e, f, h, j |
+| [2.7 Procedimientos almacenados y pool](#práctica-27--procedimientos-almacenados-y-pool) | Autónoma | ●●○ | 2 | RA2: d, k |
+| [Tarea del proyecto · La ludoteca con JDBC](#tarea-del-proyecto--la-ludoteca-con-jdbc) | Proyecto | ●●○ | 0,5 | RA2: d, e, f, h, j, k |
 | **Total** | | | **16 h** | |
 
 ---
@@ -195,7 +195,7 @@ Te damos un método `prestar(socio, juego)` que primero comprueba con un `SELECT
 
 ## Práctica 2.7 · Procedimientos almacenados y pool
 
-{{< practica num="2.7" tipo="Autónoma" duracion="2 h" nivel="2" ra="RA2: d, h" entorno="PostgreSQL 17 · HikariCP" entrega="p2_7/" >}}
+{{< practica num="2.7" tipo="Autónoma" duracion="2 h" nivel="2" ra="RA2: d, k" entorno="PostgreSQL 17 · HikariCP" entrega="p2_7/" >}}
 
 #### Objetivo
 
@@ -215,6 +215,6 @@ Crea en PostgreSQL la función `prestamos_abiertos(socio)` y un procedimiento `d
 
 ## Tarea del proyecto · La ludoteca con JDBC
 
-{{< practica etiqueta="Proyecto" num="UD02" tipo="Proyecto" duracion="0,5 h" nivel="2" ra="RA2: d, e, f, h, j" entorno="H2 · PostgreSQL" entrega="ludoteca/ con etiqueta ud02" >}}
+{{< practica etiqueta="Proyecto" num="UD02" tipo="Proyecto" duracion="0,5 h" nivel="2" ra="RA2: d, e, f, h, j, k" entorno="H2 · PostgreSQL" entrega="ludoteca/ con etiqueta ud02" >}}
 
-Cambia el almacén de la [Ludoteca Turia](/guia/proyecto-ludoteca/) a una base de datos relacional. La aplicación funciona con H2 por defecto y con PostgreSQL cambiando solo `db.properties`. El préstamo se hace en una transacción que respeta las tres reglas del negocio. La opción 5 importa el catálogo XML y el CSV de la UD01 a las tablas.
+Cambia el almacén de la [Ludoteca Turia](/guia/proyecto-ludoteca/) a una base de datos relacional. La aplicación funciona con H2 por defecto y con PostgreSQL cambiando solo `db.properties`. El préstamo se hace en una transacción que respeta las tres reglas del negocio. La comprobación de los préstamos abiertos llama a la función `prestamos_abiertos` de la práctica 2.7. La opción 5 importa el catálogo XML y el CSV de la UD01 a las tablas.

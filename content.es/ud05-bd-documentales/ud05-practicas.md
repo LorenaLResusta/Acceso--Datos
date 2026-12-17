@@ -10,19 +10,19 @@ bookToc: true
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
-| [5.1 BaseX y XQuery](#práctica-51--basex-y-xquery) | Guiada | ●○○ | 2 | RA5: a, b, c |
-| [5.2 El catálogo XML desde Java](#práctica-52--el-catálogo-xml-desde-java) | Guiada | ●●○ | 2,5 | RA5: d, e, f, g |
-| [5.3 MongoDB en marcha](#práctica-53--mongodb-en-marcha) | Guiada | ●○○ | 1,5 | RA5: b, c |
-| [5.4 CRUD con el driver de Java](#práctica-54--crud-con-el-driver-de-java) | Guiada | ●●○ | 3 | RA5: d, f, g |
-| [5.5 Agregaciones e índices](#práctica-55--agregaciones-e-índices) | Autónoma | ●●● | 2,5 | RA5: e |
-| [Tarea del proyecto · La ludoteca en MongoDB](#tarea-del-proyecto--la-ludoteca-en-mongodb) | Proyecto | ●●○ | 0,5 | RA5: a, d, e, g |
+| [5.1 BaseX y XQuery](#práctica-51--basex-y-xquery) | Guiada | ●○○ | 2 | RA5: a, c |
+| [5.2 El catálogo XML desde Java](#práctica-52--el-catálogo-xml-desde-java) | Guiada | ●●○ | 2,5 | RA5: b, c, d, e |
+| [5.3 MongoDB en marcha](#práctica-53--mongodb-en-marcha) | Guiada | ●○○ | 1,5 | RA5: a, d |
+| [5.4 CRUD con el driver de Java](#práctica-54--crud-con-el-driver-de-java) | Guiada | ●●○ | 3 | RA5: b, d, e |
+| [5.5 Agregaciones e índices](#práctica-55--agregaciones-e-índices) | Autónoma | ●●● | 2,5 | RA5: c |
+| [Tarea del proyecto · La ludoteca en MongoDB](#tarea-del-proyecto--la-ludoteca-en-mongodb) | Proyecto | ●●○ | 0,5 | RA5: a, b, c, e |
 | **Total** | | | **12 h** | |
 
 ---
 
 ## Práctica 5.1 · BaseX y XQuery
 
-{{< practica num="5.1" tipo="Guiada" duracion="2 h" nivel="1" ra="RA5: a, b, c" entorno="BaseX 11 (Docker o instalación local)" entrega="p5_1/ + consultas.xq" >}}
+{{< practica num="5.1" tipo="Guiada" duracion="2 h" nivel="1" ra="RA5: a, c" entorno="BaseX 11 (Docker o instalación local)" entrega="p5_1/ + consultas.xq" >}}
 
 #### Objetivo
 
@@ -51,7 +51,7 @@ Instalar una base de datos nativa XML, cargar documentos y consultarlos con XQue
 
 ## Práctica 5.2 · El catálogo XML desde Java
 
-{{< practica num="5.2" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA5: d, e, f, g" entorno="BaseX 11 · Java 21" entrega="p5_2/" >}}
+{{< practica num="5.2" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA5: b, c, d, e" entorno="BaseX 11 · Java 21" entrega="p5_2/" >}}
 
 #### Objetivo
 
@@ -79,7 +79,7 @@ Gestionar colecciones y documentos de una base nativa XML desde una aplicación 
 
 ## Práctica 5.3 · MongoDB en marcha
 
-{{< practica num="5.3" tipo="Guiada" duracion="1,5 h" nivel="1" ra="RA5: b, c" entorno="MongoDB 8 en Docker · mongosh · Compass" entrega="p5_3.md + capturas" >}}
+{{< practica num="5.3" tipo="Guiada" duracion="1,5 h" nivel="1" ra="RA5: a, d" entorno="MongoDB 8 en Docker · mongosh · Compass" entrega="p5_3.md + capturas" >}}
 
 #### Objetivo
 
@@ -107,7 +107,7 @@ Instalar y configurar MongoDB y trabajar con la consola.
 
 ## Práctica 5.4 · CRUD con el driver de Java
 
-{{< practica num="5.4" tipo="Guiada" duracion="3 h" nivel="2" ra="RA5: d, f, g" entorno="MongoDB 8 · mongodb-driver-sync 5" entrega="p5_4/" >}}
+{{< practica num="5.4" tipo="Guiada" duracion="3 h" nivel="2" ra="RA5: b, d, e" entorno="MongoDB 8 · mongodb-driver-sync 5" entrega="p5_4/" >}}
 
 #### Objetivo
 
@@ -137,7 +137,7 @@ Conectarse a MongoDB desde Java y gestionar colecciones y documentos.
 
 ## Práctica 5.5 · Agregaciones e índices
 
-{{< practica num="5.5" tipo="Autónoma" duracion="2,5 h" nivel="3" ra="RA5: e" entorno="MongoDB 8 · Java 21" entrega="p5_5/ + explain antes/después" >}}
+{{< practica num="5.5" tipo="Autónoma" duracion="2,5 h" nivel="3" ra="RA5: c" entorno="MongoDB 8 · Java 21" entrega="p5_5/ + explain antes/después" >}}
 
 #### Objetivo
 
@@ -157,6 +157,6 @@ Genera 50 000 juegos y 200 000 préstamos aleatorios. Programa en Java tres info
 
 ## Tarea del proyecto · La ludoteca en MongoDB
 
-{{< practica etiqueta="Proyecto" num="UD05" tipo="Proyecto" duracion="0,5 h" nivel="2" ra="RA5: a, d, e, g" entorno="MongoDB 8 · BaseX" entrega="ludoteca/ con etiqueta ud05" >}}
+{{< practica etiqueta="Proyecto" num="UD05" tipo="Proyecto" duracion="0,5 h" nivel="2" ra="RA5: a, b, c, e" entorno="MongoDB 8 · BaseX" entrega="ludoteca/ con etiqueta ud05" >}}
 
 Añade a la [Ludoteca Turia](/guia/proyecto-ludoteca/) un almacén en MongoDB: colecciones `socios` y `juegos`, con los préstamos abiertos incrustados en el juego y el histórico en una colección `prestamos`. El informe de la opción 4 usa agregaciones. La opción 5 publica además el catálogo en BaseX como XML. En el README, justifica qué has incrustado y qué has referenciado.

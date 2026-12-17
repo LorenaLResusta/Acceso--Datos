@@ -1,18 +1,16 @@
 # Resultados de Aprendizaje (RA) y Criterios de Evaluación (CE)
-# Módulo 0486 · Acceso a datos (2.º DAM) · 120 horas en la Comunitat Valenciana
-# Real Decreto 450/2010, de 16 de abril (BOE núm. 123, de 20 de mayo de 2010), anexo I.
-# https://www.boe.es/eli/es/rd/2010/04/16/450
-# PENDIENTE DE COTEJO: el texto se ha transcrito sin acceso al BOE desde este entorno.
-# El RD 405/2023 actualiza el título; según programaciones de centros valencianos 2025/26
-# cambia el RA5 (bases de datos documentales nativas) y añade un criterio al RA2.
+# Módulo 0486 · Acceso a datos (2.º DAM) · 9 ECTS · 120 horas en la Comunitat Valenciana
+# Texto literal del Real Decreto 405/2023, de 29 de mayo (BOE núm. 132, de 3 de junio de 2023),
+# que redacta de nuevo el módulo 0486 del título de DAM (Real Decreto 450/2010).
+# https://www.boe.es/eli/es/rd/2023/05/29/405
 RA1:
   titulo: "Desarrolla aplicaciones que gestionan información almacenada en ficheros identificando el campo de aplicación de los mismos y utilizando clases específicas."
   ce:
     a: "Se han utilizado clases para la gestión de ficheros y directorios."
     b: "Se han valorado las ventajas y los inconvenientes de las distintas formas de acceso."
-    c: "Se han utilizado clases para recuperar información almacenada en un fichero XML."
-    d: "Se han utilizado clases para almacenar información en un fichero XML."
-    e: "Se han utilizado clases para convertir a otro formato información contenida en un fichero XML."
+    c: "Se han utilizado clases para recuperar información almacenada en ficheros."
+    d: "Se han utilizado clases para almacenar información en ficheros."
+    e: "Se han utilizado clases para realizar conversiones entre diferentes formatos de ficheros."
     f: "Se han previsto y gestionado las excepciones."
     g: "Se han probado y documentado las aplicaciones desarrolladas."
 RA2:
@@ -28,12 +26,13 @@ RA2:
     h: "Se han desarrollado aplicaciones que efectúan consultas."
     i: "Se han eliminado los objetos una vez finalizada su función."
     j: "Se han gestionado las transacciones."
+    k: "Se han ejecutado procedimientos almacenados en la base de datos."
 RA3:
   titulo: "Gestiona la persistencia de los datos identificando herramientas de mapeo objeto relacional (ORM) y desarrollando aplicaciones que las utilizan."
   ce:
     a: "Se ha instalado la herramienta ORM."
     b: "Se ha configurado la herramienta ORM."
-    c: "Se han definido los ficheros de mapeo."
+    c: "Se han definido configuraciones de mapeo."
     d: "Se han aplicado mecanismos de persistencia a los objetos."
     e: "Se han desarrollado aplicaciones que modifican y recuperan objetos persistentes."
     f: "Se han desarrollado aplicaciones que realizan consultas usando el lenguaje SQL."
@@ -50,15 +49,13 @@ RA4:
     g: "Se han gestionado las transacciones."
     h: "Se han probado y documentado las aplicaciones desarrolladas."
 RA5:
-  titulo: "Desarrolla aplicaciones que gestionan la información almacenada en bases de datos nativas XML evaluando y utilizando clases específicas."
+  titulo: "Desarrolla aplicaciones que gestionan la información almacenada en bases de datos documentales nativas evaluando y utilizando clases específicas."
   ce:
-    a: "Se han valorado las ventajas e inconvenientes de utilizar una base de datos nativa XML."
-    b: "Se ha instalado el gestor de base de datos."
-    c: "Se ha configurado el gestor de base de datos."
-    d: "Se ha establecido la conexión con la base de datos."
-    e: "Se han desarrollado aplicaciones que efectúan consultas sobre el contenido de la base de datos."
-    f: "Se han añadido y eliminado colecciones de la base de datos."
-    g: "Se han desarrollado aplicaciones para añadir, modificar y eliminar documentos XML de la base de datos."
+    a: "Se han valorado las ventajas e inconvenientes de utilizar bases de datos documentales nativas."
+    b: "Se ha establecido la conexión con la base de datos."
+    c: "Se han desarrollado aplicaciones que efectúan consultas sobre el contenido de la base de datos."
+    d: "Se han añadido y eliminado colecciones de la base de datos."
+    e: "Se han desarrollado aplicaciones para añadir, modificar y eliminar documentos de la base de datos."
 RA6:
   titulo: "Programa componentes de acceso a datos identificando las características que debe poseer un componente y utilizando herramientas de desarrollo."
   ce:
@@ -68,6 +65,6 @@ RA6:
     d: "Se han programado componentes que gestionan mediante conectores información almacenada en bases de datos."
     e: "Se han programado componentes que gestionan información usando mapeo objeto relacional."
     f: "Se han programado componentes que gestionan información almacenada en bases de datos objeto relacionales y orientadas a objetos."
-    g: "Se han programado componentes que gestionan información almacenada en una base de datos nativa XML."
+    g: "Se han programado componentes que gestionan información almacenada en una base de datos documental nativa."
     h: "Se han probado y documentado los componentes desarrollados."
     i: "Se han integrado los componentes desarrollados en aplicaciones."

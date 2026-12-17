@@ -6,7 +6,7 @@ bookToc: true
 
 # Acceso a datos
 
-Apuntes y prácticas del módulo **0486 · Acceso a datos**, de **2.º del ciclo de grado superior de Desarrollo de Aplicaciones Multiplataforma (DAM)**. Currículo del [Real Decreto 450/2010](https://www.boe.es/eli/es/rd/2010/04/16/450), actualizado por el [Real Decreto 405/2023](https://www.boe.es/eli/es/rd/2023/05/29/405); en la Comunitat Valenciana el módulo tiene **120 horas**. Curso **2026/27**.
+Apuntes y prácticas del módulo **0486 · Acceso a datos**, de **2.º del ciclo de grado superior de Desarrollo de Aplicaciones Multiplataforma (DAM)**. Currículo del [Real Decreto 450/2010](https://www.boe.es/eli/es/rd/2010/04/16/450), con el módulo redactado de nuevo por el [Real Decreto 405/2023](https://www.boe.es/eli/es/rd/2023/05/29/405) (80 h mínimas, 9 ECTS); en la Comunitat Valenciana tiene **120 horas**. Curso **2026/27**.
 
 Casi todas las aplicaciones guardan algo: una lista de tareas, las partidas de un juego, los pedidos de una tienda. En este módulo aprendes **todas las formas de guardar y recuperar datos desde un programa Java**: en **ficheros** (texto, binarios, CSV, XML y JSON), en **bases de datos relacionales** con JDBC, a través de un **ORM** como Hibernate, en **bases de datos de objetos**, en **bases de datos documentales** como MongoDB y, al final, a **empaquetar todo eso en componentes** reutilizables que cualquier aplicación puede usar sin saber dónde viven los datos.
 
