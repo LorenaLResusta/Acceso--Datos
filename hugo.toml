@@ -1,6 +1,6 @@
 # Sitio Hugo de los apuntes de Acceso a datos (0486) · 2.º DAM
 # En GitHub Pages la Action sobrescribe baseURL con la URL real del sitio.
-baseURL = "https://lorenalresusta.github.io/Acceso-Datos/"
+baseURL = "https://lorenalresusta.github.io/Acceso--Datos/"
 locale = "es-es"
 title = "Acceso a datos · 2.º DAM"
 theme = "hugo-book"
