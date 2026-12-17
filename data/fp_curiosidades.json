@@ -1,115 +1,99 @@
 {
  "paginas": {
-  "ud01-redes/ud01-teoria.md": [
+  "ud01-ficheros/ud01-teoria.md": [
    {
     "tipo": "sabias",
-    "titulo": "Ethernet nació en una oficina de Xerox",
-    "texto": "Robert Metcalfe describió Ethernet en 1973 en el centro de investigación Xerox PARC para unir los ordenadores y las impresoras láser de la oficina por un cable coaxial compartido. Aquella red de 2,94 Mb/s es la antepasada directa del cable que hoy llega a tu PC.",
-    "fuente": "Wikipedia · Ethernet",
-    "url": "https://es.wikipedia.org/wiki/Ethernet"
+    "titulo": "JSON cabe en una tarjeta",
+    "texto": "JSON no lo diseñó ningún comité: es un subconjunto de la sintaxis de objetos de JavaScript que Douglas Crockford describió a principios de los 2000. Su gramática completa cabe en una página de json.org y hoy está normalizada como ECMA-404.",
+    "fuente": "json.org · Introducción a JSON",
+    "url": "https://www.json.org/json-es.html"
    },
    {
     "tipo": "caso",
-    "titulo": "Medio continente sin Internet por unos cables cortados",
-    "texto": "Entre enero y febrero de 2008 se dañaron varios cables submarinos en el Mediterráneo, cerca de Alejandría, y en Oriente Medio. Egipto, India, Pakistán y los países del golfo perdieron gran parte de su conexión internacional durante días: los medios físicos también fallan.",
-    "fuente": "Wikipedia · 2008 submarine cable disruption",
-    "url": "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption"
+    "titulo": "Una biblioteca, cinco servidores abiertos",
+    "texto": "En 2015 se publicó cómo deserializar un objeto preparado con la biblioteca Apache Commons Collections permitía ejecutar código sin autenticarse en WebLogic, WebSphere, JBoss y Jenkins. Por eso nunca se deserializa con ObjectInputStream lo que llega de fuera.",
+    "fuente": "FoxGlove Security · Java deserialization (2015)",
+    "url": "https://foxglovesecurity.com/2015/11/06/what-do-weblogic-websphere-jboss-jenkins-opennms-and-your-application-have-in-common-this-vulnerability/"
    }
   ],
-  "ud02-integracion/ud02-teoria.md": [
+  "ud02-conectores/ud02-teoria.md": [
    {
     "tipo": "sabias",
-    "titulo": "Las direcciones IPv4 se acabaron en 2011",
-    "texto": "El 3 de febrero de 2011 la IANA entregó los últimos bloques /8 de IPv4 a los registros regionales. Desde entonces conseguir direcciones nuevas es cada vez más difícil, y por eso existen las privadas, NAT e IPv6.",
-    "fuente": "Wikipedia · Agotamiento de las direcciones IPv4",
-    "url": "https://es.wikipedia.org/wiki/Agotamiento_de_las_direcciones_IPv4"
+    "titulo": "JDBC tiene casi la edad de Java",
+    "texto": "JDBC llegó con el JDK 1.1 en febrero de 1997, apenas un año después de la primera versión de Java. Casi treinta años después, Hibernate, Spring Data o cualquier pool de conexiones siguen hablando con la base de datos a través de esa misma API.",
+    "fuente": "Wikipedia · Java Database Connectivity",
+    "url": "https://en.wikipedia.org/wiki/Java_Database_Connectivity"
    },
    {
     "tipo": "caso",
-    "titulo": "KRACK: el día que WPA2 dejó de ser intocable",
-    "texto": "En 2017 el investigador Mathy Vanhoef publicó KRACK, un ataque contra el saludo de cuatro pasos de WPA2 que permitía descifrar tráfico wifi en casi cualquier dispositivo. Los fabricantes tuvieron que parchear móviles, portátiles y puntos de acceso, y el fallo impulsó WPA3.",
-    "fuente": "KRACK Attacks",
-    "url": "https://www.krackattacks.com/"
+    "titulo": "Tres páginas viejas y una inyección SQL",
+    "texto": "En 2015 unos adolescentes robaron datos de unos 157 000 clientes de la operadora británica TalkTalk aprovechando una inyección SQL en tres páginas web heredadas de una empresa comprada años antes. El regulador la multó con 400 000 libras.",
+    "fuente": "Wikipedia · 2015 TalkTalk data breach",
+    "url": "https://en.wikipedia.org/wiki/2015_TalkTalk_data_breach"
    }
   ],
-  "ud03-conmutadores/ud03-teoria.md": [
+  "ud03-orm/ud03-teoria.md": [
    {
     "tipo": "sabias",
-    "titulo": "Spanning Tree tiene hasta un poema",
-    "texto": "Radia Perlman inventó el algoritmo de Spanning Tree en 1985, cuando trabajaba en DEC. Lo explicó con un poema, «Algorhyme», que empieza: «I think that I shall never see a graph more lovely than a tree». La llaman a menudo «la madre de Internet».",
-    "fuente": "Wikipedia · Radia Perlman",
-    "url": "https://en.wikipedia.org/wiki/Radia_Perlman"
+    "titulo": "Hibernate nació contra los EJB",
+    "texto": "Gavin King empezó Hibernate en 2001 como alternativa a los entity beans de EJB 2, que obligaban a escribir mucho código para guardar un objeto. Su éxito inspiró la especificación JPA, que hoy implementan Hibernate y otros proveedores.",
+    "fuente": "Wikipedia · Hibernate (framework)",
+    "url": "https://en.wikipedia.org/wiki/Hibernate_(framework)"
    },
    {
     "tipo": "caso",
-    "titulo": "Un hospital, cuatro días en papel por un bucle",
-    "texto": "En noviembre de 2002 la red del Beth Israel Deaconess Medical Center de Boston se colapsó durante cuatro días por un bucle de Spanning Tree en una red plana de capa 2 que había crecido sin diseño. El hospital volvió a las recetas y los historiales en papel.",
-    "fuente": "CIO · All Systems Down",
-    "url": "https://community.cisco.com/legacyfs/online/legacy/0/9/8/140890-All%20Systems%20Down%20-%20Scott%20Berinato(CIO).pdf"
+    "titulo": "Stack Overflow se escribió su propio mini-ORM",
+    "texto": "En 2011 los servidores web de Stack Overflow llegaban al 100 % de CPU y el perfilador señaló al ORM que mapeaba los resultados. Escribieron Dapper, un mapeador mínimo de SQL a objetos, casi tan rápido como el SQL a mano. Moraleja: un ORM ahorra código, pero hay que medir.",
+    "fuente": "Sam Saffron · How I learned to stop worrying and write my own ORM",
+    "url": "https://samsaffron.com/archive/2011/03/30/How+I+learned+to+stop+worrying+and+write+my+own+ORM"
    }
   ],
-  "ud04-routers/ud04-teoria.md": [
+  "ud04-bd-objetos/ud04-teoria.md": [
    {
     "tipo": "sabias",
-    "titulo": "Cisco nació de dos redes que no se entendían",
-    "texto": "Leonard Bosack y Sandy Lerner trabajaban en la Universidad de Stanford, en departamentos con redes distintas. Para conectarlas desarrollaron un router multiprotocolo y en 1984 fundaron Cisco, cuyo nombre viene de San Francisco.",
-    "fuente": "Wikipedia · Cisco Systems",
-    "url": "https://es.wikipedia.org/wiki/Cisco_Systems"
+    "titulo": "El «post» de PostgreSQL",
+    "texto": "PostgreSQL viene del proyecto POSTGRES, que Michael Stonebraker empezó a programar en Berkeley en 1986 como sucesor de Ingres: de ahí «post-Ingres». Ya entonces buscaba añadir al modelo relacional tipos y objetos definidos por el usuario.",
+    "fuente": "PostgreSQL · A Brief History of PostgreSQL",
+    "url": "https://www.postgresql.org/docs/current/history.html"
    },
    {
     "tipo": "caso",
-    "titulo": "Pakistán dejó sin YouTube a medio mundo",
-    "texto": "El 24 de febrero de 2008 Pakistan Telecom creó una ruta para bloquear YouTube en su país, pero la anunció a su proveedor y este al resto de Internet. Durante unas dos horas el tráfico de YouTube de medio mundo acabó en Pakistán. Una ruta mal filtrada se propaga muy lejos.",
-    "fuente": "RIPE NCC · YouTube Hijacking",
-    "url": "https://www.ripe.net/publications/news/youtube-hijacking-a-ripe-ncc-ris-case-study/"
+    "titulo": "La base de objetos que se quedó sin dueño",
+    "texto": "db4o fue durante años la base de datos de objetos para Java y .NET más popular en las aulas. Tras pasar por Versant y Actian, en 2014 dejó de comercializarse y su última versión es de 2012. Elegir un almacén es también elegir quién lo mantendrá.",
+    "fuente": "Wikipedia · db4o",
+    "url": "https://en.wikipedia.org/wiki/Db4o"
    }
   ],
-  "ud05-vlan/ud05-teoria.md": [
+  "ud05-bd-documentales/ud05-teoria.md": [
    {
     "tipo": "sabias",
-    "titulo": "Por qué hay 4094 VLAN",
-    "texto": "La etiqueta 802.1Q reserva 12 bits para el número de VLAN: 2¹² = 4096 valores, de los que el 0 y el 4095 están reservados. Por eso un conmutador admite como mucho 4094 VLAN.",
-    "fuente": "Wikipedia · IEEE 802.1Q",
-    "url": "https://es.wikipedia.org/wiki/IEEE_802.1Q"
+    "titulo": "MongoDB salió en 2009",
+    "texto": "La primera versión de MongoDB se publicó en febrero de 2009. En pocos años se convirtió en la base documental más usada, y su formato BSON (JSON binario con fechas, enteros largos y decimales) es el que manejas desde el driver de Java.",
+    "fuente": "Wikipedia · MongoDB",
+    "url": "https://en.wikipedia.org/wiki/MongoDB"
    },
    {
     "tipo": "caso",
-    "titulo": "Del aire acondicionado a las cajas registradoras",
-    "texto": "En 2013 los atacantes que robaron 40 millones de tarjetas a la cadena Target entraron con las credenciales de una empresa de climatización. Una red sin segmentar les permitió llegar desde ahí a los terminales de pago: separar redes con VLAN y filtros lo habría puesto mucho más difícil.",
-    "fuente": "Computerworld · Target breach and network segmentation",
-    "url": "https://www.computerworld.com/article/1517305/target-breach-happened-because-of-a-basic-network-segmentation-error.html"
+    "titulo": "El «apocalipsis» de MongoDB",
+    "texto": "En enero de 2017 miles de servidores MongoDB abiertos a Internet sin contraseña de administrador fueron vaciados y sustituidos por una nota de rescate; se llegó a hablar de 28 000. Activar la autenticación y no exponer el puerto 27017 lo habría evitado.",
+    "fuente": "BleepingComputer · MongoDB Apocalypse (2017)",
+    "url": "https://www.bleepingcomputer.com/news/security/mongodb-apocalypse-is-here-as-ransom-attacks-hit-10-000-servers/"
    }
   ],
-  "ud06-enrutamiento/ud06-teoria.md": [
+  "ud06-componentes/ud06-teoria.md": [
    {
     "tipo": "sabias",
-    "titulo": "El algoritmo de OSPF se inventó en una terraza",
-    "texto": "Edsger Dijkstra contó que diseñó su algoritmo del camino más corto en 1956 en unos veinte minutos, sentado en la terraza de un café de Ámsterdam y sin lápiz ni papel. OSPF lo ejecuta cada vez que cambia la red.",
-    "fuente": "Wikipedia · Dijkstra's algorithm",
-    "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+    "titulo": "Componentes fabricados en serie, desde 1968",
+    "texto": "En la conferencia de ingeniería del software de la OTAN de 1968, Doug McIlroy defendió en «Mass Produced Software Components» que el software debía construirse con componentes intercambiables, como la industria. Es la idea que hay detrás de cada biblioteca Maven.",
+    "fuente": "Doug McIlroy · Mass Produced Software Components",
+    "url": "https://mcilroy.cs.dartmouth.edu/components.txt"
    },
    {
     "tipo": "caso",
-    "titulo": "Facebook desapareció de Internet seis horas",
-    "texto": "El 4 de octubre de 2021 un comando de mantenimiento desconectó toda la red troncal de Facebook. Sus servidores DNS retiraron sus anuncios BGP y Facebook, Instagram y WhatsApp dejaron de existir para el resto de Internet durante unas seis horas.",
-    "fuente": "Meta Engineering · More details about the October 4 outage",
-    "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
-   }
-  ],
-  "ud07-acceso-internet/ud07-teoria.md": [
-   {
-    "tipo": "sabias",
-    "titulo": "NAT iba a ser algo temporal",
-    "texto": "NAT se describió en 1994 en el RFC 1631 como una solución a corto plazo mientras llegaba un protocolo con más direcciones. Tres décadas después casi todas las casas y empresas siguen saliendo a Internet con PAT.",
-    "fuente": "RFC Editor · RFC 1631",
-    "url": "https://www.rfc-editor.org/rfc/rfc1631"
-   },
-   {
-    "tipo": "caso",
-    "titulo": "7,5 millones de dólares por direcciones IP",
-    "texto": "En 2011 Microsoft compró a la quebrada Nortel 666 624 direcciones IPv4 por 7,5 millones de dólares, unos 11 dólares cada una. Fue la prueba de que las direcciones públicas ya eran un recurso escaso con precio de mercado.",
-    "fuente": "The Next Web · Microsoft buys 666,624 IPv4 addresses",
-    "url": "https://thenextweb.com/news/microsoft-just-scooped-up-666624-ipv4-addresses-for-7-5-million"
+    "titulo": "Once líneas que rompieron Internet",
+    "texto": "En marzo de 2016 su autor retiró de npm left-pad, un paquete de 11 líneas que rellenaba cadenas por la izquierda. Miles de proyectos que dependían de él, como Babel o React, dejaron de instalarse. Los componentes ahorran trabajo, pero sus dependencias también son tuyas.",
+    "fuente": "Wikipedia · npm left-pad incident",
+    "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident"
    }
   ]
  }
