@@ -20,7 +20,7 @@ Casi todas las aplicaciones guardan algo: una lista de tareas, las partidas de u
 | **Proyecto común** | [La Ludoteca Turia](/guia/proyecto-ludoteca/), una aplicación de préstamo de juegos de mesa que cambia de almacén unidad a unidad |
 
 > [!NOTE]
-> Este módulo se apoya en dos de 1.º: **Bases de datos** (SQL, modelo relacional) y **Programación** (Java y orientación a objetos). Si tienes que repasar SQL, los apuntes de [Bases de datos](https://lorenalresusta.github.io/BBDD/) están en la misma red. El [portal de FP](https://lorenalresusta.github.io/FP/) reúne todas las asignaturas.
+> Este módulo se apoya en dos de 1.º: **Bases de datos** (SQL, modelo relacional) y **Programación** (Java y orientación a objetos). Si tienes que repasar Java, empieza por el [Repaso de Java](/guia/repaso-java/); si es SQL, los apuntes de [Bases de datos](https://lorenalresusta.github.io/BBDD/) están en la misma red. El [portal de FP](https://lorenalresusta.github.io/FP/) reúne todas las asignaturas.
 
 ## El hilo del módulo
 
