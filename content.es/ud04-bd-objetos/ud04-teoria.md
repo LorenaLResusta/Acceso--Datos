@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Las bases de datos relacionales obligan a repartir cada objeto en filas de varias tablas. A finales de los años 80 aparecieron dos respuestas. Las **bases de datos orientadas a objetos (BDOO)** guardan directamente los objetos del lenguaje, con sus referencias. Las **bases de datos objeto-relacionales (BDOR)** amplían el modelo relacional con **tipos definidos por el usuario**, **colecciones**, **herencia** y **métodos**, y el estándar SQL:1999 recogió esas extensiones. Hoy las BDOO puras son un nicho, pero muchas de sus ideas viven en PostgreSQL, Oracle y en los ORM. En esta unidad usas las dos: PostgreSQL como objeto-relacional y **ObjectDB** como orientada a objetos.
+Las bases de datos relacionales obligan a repartir cada objeto en filas de varias tablas. A finales de los años 80 aparecieron dos respuestas. Las **bases de datos orientadas a objetos (BDOO)** guardan directamente los objetos del lenguaje, con sus referencias. Las **bases de datos {{< g "objrel" "objeto-relacionales" >}} (BDOR)** amplían el modelo relacional con **tipos definidos por el usuario**, **colecciones**, **herencia** y **métodos**, y el estándar SQL:1999 recogió esas extensiones. Hoy las BDOO puras son un nicho, pero muchas de sus ideas viven en PostgreSQL, Oracle y en los {{< g "orm" "ORM" >}}. En esta unidad usas las dos: PostgreSQL como objeto-relacional y **{{< g "objectdb" "ObjectDB" >}}** como orientada a objetos.
 
 {{< ra "RA4" >}}
 
@@ -21,7 +21,7 @@ Las bases de datos relacionales obligan a repartir cada objeto en filas de varia
 - Establecer y cerrar conexiones con una BDOR y una BDOO.
 - Gestionar la persistencia de objetos simples y estructurados.
 - Consultar y modificar los objetos almacenados.
-- Gestionar transacciones y probar las aplicaciones.
+- Gestionar {{< g "transaccion" "transacciones" >}} y probar las aplicaciones.
 
 ---
 
@@ -45,7 +45,9 @@ Las bases de datos relacionales obligan a repartir cada objeto en filas de varia
 | Buen rendimiento navegando entre objetos relacionados | Consultas *ad hoc* e informes más limitados que con SQL |
 | En las BDOR, se conserva todo SQL | Los tipos complejos complican la normalización y la portabilidad |
 
-En los años 90 el grupo **ODMG** publicó un estándar para BDOO con el lenguaje de consulta **OQL**. No llegó a imponerse, pero JDO y después JPA heredaron muchas de sus ideas, y por eso ObjectDB se usa con la misma API que Hibernate.
+En los años 90 el grupo **ODMG** publicó un estándar para BDOO con el lenguaje de consulta **OQL**. No llegó a imponerse, pero JDO y después {{< g "jpa" "JPA" >}} heredaron muchas de sus ideas, y por eso ObjectDB se usa con la misma API que {{< g "hibernate" "Hibernate" >}}.
+
+{{< practicas "4.1" >}}
 
 ## 2. PostgreSQL como base objeto-relacional
 
@@ -116,7 +118,7 @@ SELECT nombre, etiqueta(domicilio) FROM socio;
 
 ### Acceso desde Java
 
-JDBC tiene tipos para esto: `java.sql.Array` para arrays y `java.sql.Struct` para tipos compuestos (con soporte desigual según el driver; con PostgreSQL es más práctico leer el compuesto campo a campo).
+{{< g "jdbc" "JDBC" >}} tiene tipos para esto: `java.sql.Array` para arrays y `java.sql.Struct` para {{< g "compuesto" "tipos compuestos" >}} (con soporte desigual según el driver; con PostgreSQL es más práctico leer el compuesto campo a campo).
 
 ```java
 // Escribir un array
@@ -138,12 +140,14 @@ try (Statement st = con.createStatement();
 
 Hibernate 6 y 7 mapean arrays directamente (`List<String>` con `@JdbcTypeCode(SqlTypes.ARRAY)`) y tipos compuestos de PostgreSQL con `@Struct` sobre un `@Embeddable`.
 
+{{< practicas "4.2" >}}
+
 ## 3. Bases de datos orientadas a objetos: ObjectDB
 
 **ObjectDB** es una BDOO para Java que se usa con la API estándar **JPA** (y JDO). No hay tablas ni `persistence.xml` obligatorio: la base de datos es un fichero `.odb` y guarda los objetos de las clases `@Entity` tal como están, incluidos objetos embebidos y colecciones.
 
 > [!NOTE]
-> ObjectDB es un producto comercial con una **versión gratuita** limitada (10 clases de entidad y un millón de objetos por base de datos), suficiente para el aula. Se descarga de su web o de su repositorio Maven propio, no de Maven Central.
+> ObjectDB es un producto comercial con una **versión gratuita** limitada (10 clases de {{< g "entidad" "entidad" >}} y un millón de objetos por base de datos), suficiente para el aula. Se descarga de su web o de su repositorio {{< g "maven" "Maven" >}} propio, no de Maven Central.
 
 ### Conectar y cerrar
 
@@ -188,7 +192,7 @@ Por defecto ObjectDB aplica **persistencia por alcance**: los objetos referencia
 
 ### Consultas, modificaciones y transacciones
 
-Las consultas son JPQL, igual que en la UD03, porque la API es la misma:
+Las consultas son {{< g "jpql" "JPQL" >}}, igual que en la UD03, porque la API es la misma:
 
 ```java
 List<Socio> deValencia = em.createQuery(
@@ -200,7 +204,9 @@ for (Socio s : deValencia) s.domicilio.cp = s.domicilio.cp.trim();   // modifica
 em.getTransaction().commit();
 ```
 
-Las transacciones son ACID y se controlan con `EntityTransaction` (`begin`, `commit`, `rollback`). ObjectDB trae un **explorador** gráfico (`explorer.jar`) para ver los objetos guardados y lanzar consultas.
+Las transacciones son {{< g "acid" "ACID" >}} y se controlan con `EntityTransaction` (`begin`, `commit`, `rollback`). ObjectDB trae un **explorador** gráfico (`explorer.jar`) para ver los objetos guardados y lanzar consultas.
+
+{{< practicas "4.3" >}}
 
 ## 4. ¿Cuándo usar cada una?
 
@@ -210,6 +216,8 @@ Las transacciones son ACID y se controlan con `EntityTransaction` (`begin`, `com
 | Datos relacionales con algún atributo multivalor o estructurado (etiquetas, direcciones) | objeto-relacional: arrays y tipos de PostgreSQL |
 | Modelo de objetos muy complejo, navegado desde una única aplicación Java (CAD, simulación) | orientada a objetos |
 | Documentos de estructura variable, intercambio con la web | documental (UD05) |
+
+{{< practicas "4.4" >}}
 
 ## Autoevaluación
 

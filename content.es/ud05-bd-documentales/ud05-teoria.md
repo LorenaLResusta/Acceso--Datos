@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Una **base de datos documental** guarda **documentos**: unidades autocontenidas con estructura de árbol, normalmente en **XML** o en **JSON**. Cada documento puede tener campos distintos, listas y subdocumentos, y la base de datos los entiende por dentro: puede buscar por cualquier campo, indexarlo y devolver solo una parte. Las hay de dos familias: las **nativas XML** (BaseX, eXist-db), que se consultan con **XPath y XQuery**, y las **documentales JSON** (MongoDB, Couchbase, Amazon DocumentDB), que forman parte del mundo **NoSQL**. En esta unidad trabajas con las dos desde Java.
+Una **base de datos documental** guarda **documentos**: unidades autocontenidas con estructura de árbol, normalmente en **XML** o en **{{< g "json" "JSON" >}}**. Cada documento puede tener campos distintos, listas y subdocumentos, y la base de datos los entiende por dentro: puede buscar por cualquier campo, indexarlo y devolver solo una parte. Las hay de dos familias: las **nativas XML** ({{< g "basex" "BaseX" >}}, eXist-db), que se consultan con **{{< g "xpath" "XPath" >}} y {{< g "xquery" "XQuery" >}}**, y las **documentales JSON** ({{< g "mongodb" "MongoDB" >}}, Couchbase, Amazon DocumentDB), que forman parte del mundo **{{< g "nosql" "NoSQL" >}}**. En esta unidad trabajas con las dos desde Java.
 
 {{< ra "RA5" >}}
 
@@ -47,6 +47,8 @@ Una **base de datos documental** guarda **documentos**: unidades autocontenidas 
 | Las nativas XML conservan el documento exacto y validan con XSD | Menos personal y herramientas que SQL en muchas empresas |
 
 La pregunta clave del diseño documental es **qué se incrusta y qué se referencia**. Se incrusta lo que se lee siempre junto y no crece sin límite (la dirección de un socio, las categorías de un juego, sus últimos préstamos); se referencia lo que es compartido o crece mucho (el socio de un préstamo, el histórico completo).
+
+{{< practicas "5.1" >}}
 
 ## 2. Bases de datos nativas XML
 
@@ -94,9 +96,11 @@ try (ClientSession bx = new ClientSession("localhost", 1984, "admin", "admin")) 
 
 Existe una API estándar para bases nativas XML, **XQJ** (*XQuery API for Java*, JSR 225), y otra más antigua, **XML:DB**, que eXist-db sigue usando.
 
+{{< practicas "5.2" >}}
+
 ## 3. MongoDB
 
-**MongoDB** es la base documental más usada. Guarda documentos en **BSON** (JSON binario con más tipos: fechas, enteros de 64 bits, decimales, `ObjectId`), agrupados en **colecciones** dentro de **bases de datos**.
+**MongoDB** es la base documental más usada. Guarda documentos en **{{< g "bson" "BSON" >}}** (JSON binario con más tipos: fechas, enteros de 64 bits, decimales, `ObjectId`), agrupados en **colecciones** dentro de **bases de datos**.
 
 | Relacional | MongoDB |
 |---|---|
@@ -165,11 +169,11 @@ juegos.deleteOne(eq("titulo", "Azul"));
 
 Los métodos estáticos `eq`, `lte`, `in`, `set`, `inc`… vienen de las clases `Filters`, `Updates`, `Projections` y `Sorts`.
 
-**Con POJO.** En lugar de `Document` puedes trabajar con tus clases o `record` registrando un `CodecRegistry` con `PojoCodecProvider`: `db.getCollection("juegos", Juego.class)`.
+**Con {{< g "pojo" "POJO" >}}.** En lugar de `Document` puedes trabajar con tus clases o `record` registrando un `CodecRegistry` con `PojoCodecProvider`: `db.getCollection("juegos", Juego.class)`.
 
 ### Agregaciones
 
-El **pipeline de agregación** encadena etapas, como una tubería de Unix:
+El **{{< g "agregacion" "pipeline de agregación" >}}** encadena etapas, como una tubería de Unix:
 
 ```java
 List<Bson> pipeline = List.of(
@@ -196,10 +200,12 @@ Sin índice, MongoDB recorre toda la colección. Crea índices en los campos por
 
 Aunque MongoDB no exige esquema, puedes **validar** con JSON Schema al crear la colección (campos obligatorios, tipos, rangos). Es buena práctica en cuanto la aplicación crece.
 
-Las operaciones sobre **un documento** son atómicas. Desde la versión 4.0 hay **transacciones multidocumento** con `ClientSession`, que exigen que el servidor sea un conjunto de réplicas (*replica set*). Si diseñas bien qué incrustar, casi nunca las necesitas.
+Las operaciones sobre **un documento** son atómicas. Desde la versión 4.0 hay **{{< g "transaccion" "transacciones" >}} multidocumento** con `ClientSession`, que exigen que el servidor sea un conjunto de réplicas (*replica set*). Si diseñas bien qué incrustar, casi nunca las necesitas.
 
 > [!NOTE]
 > PostgreSQL también guarda JSON con el tipo **`jsonb`**, indexable y consultable. Muchos proyectos usan una base relacional con algunas columnas `jsonb` en lugar de una documental. Saber las dos cosas te permite elegir.
+
+{{< practicas "5.3" >}}
 
 ## Autoevaluación
 

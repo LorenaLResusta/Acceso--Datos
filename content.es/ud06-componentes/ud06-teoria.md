@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Un **componente** es una pieza de software **reutilizable**, con una **interfaz** bien definida, que se puede **desplegar y sustituir** sin tocar a quien la usa. En el acceso a datos, el componente ofrece operaciones del negocio («prestar un juego», «buscar socios») y esconde el almacén: el resto de la aplicación no sabe si debajo hay JDBC, JPA o MongoDB. En Java se construyen con **interfaces**, los patrones **DAO** y **repositorio**, **JavaBeans**, **inyección de dependencias** y se empaquetan como **bibliotecas Maven**. Es la unidad que junta todo el curso.
+Un **componente** es una pieza de software **reutilizable**, con una **interfaz** bien definida, que se puede **desplegar y sustituir** sin tocar a quien la usa. En el acceso a datos, el componente ofrece operaciones del negocio («prestar un juego», «buscar socios») y esconde el almacén: el resto de la aplicación no sabe si debajo hay {{< g "jdbc" "JDBC" >}}, {{< g "jpa" "JPA" >}} o {{< g "mongodb" "MongoDB" >}}. En Java se construyen con **interfaces**, los patrones **{{< g "dao" "DAO" >}}** y **repositorio**, **{{< g "javabean" "JavaBeans" >}}**, **{{< g "di" "inyección de dependencias" >}}** y se empaquetan como **bibliotecas {{< g "maven" "Maven" >}}**. Es la unidad que junta todo el curso.
 
 {{< ra "RA6" >}}
 
@@ -19,7 +19,7 @@ Un **componente** es una pieza de software **reutilizable**, con una **interfaz*
 
 - Valorar las ventajas e inconvenientes de la programación orientada a componentes.
 - Identificar las herramientas de desarrollo de componentes.
-- Programar componentes que gestionan datos en ficheros, con conectores, con ORM, en bases de objetos y en bases documentales.
+- Programar componentes que gestionan datos en ficheros, con conectores, con {{< g "orm" "ORM" >}}, en bases de objetos y en bases documentales.
 - Probar y documentar los componentes.
 - Integrarlos en aplicaciones.
 
@@ -44,6 +44,8 @@ Un **componente** es una pieza de software **reutilizable**, con una **interfaz*
 | Mantenimiento: cada pieza se cambia sin tocar las demás | Más capas y más ficheros: puede parecer excesivo en programas pequeños |
 | Pruebas: se prueba aislado y se sustituye por un doble en las pruebas de otros | Gestión de versiones y dependencias entre componentes |
 | Trabajo en equipo: cada equipo se encarga de uno | Una abstracción muy genérica puede esconder capacidades del almacén |
+
+{{< practicas "6.1" >}}
 
 ## 2. JavaBeans
 
@@ -72,7 +74,9 @@ public class ConfigAlmacen implements Serializable {
 }
 ```
 
-Nacieron para los editores visuales de interfaces, pero sus convenciones están por todas partes: JPA, JAXB, Jackson y Spring leen y escriben propiedades siguiendo exactamente estas reglas. Los antiguos **Enterprise JavaBeans (EJB)** son otra cosa: componentes de servidor de Jakarta EE.
+Nacieron para los editores visuales de interfaces, pero sus convenciones están por todas partes: JPA, {{< g "jaxb" "JAXB" >}}, {{< g "jackson" "Jackson" >}} y Spring leen y escriben propiedades siguiendo exactamente estas reglas. Los antiguos **Enterprise JavaBeans (EJB)** son otra cosa: componentes de servidor de Jakarta EE.
+
+{{< practicas "6.2" >}}
 
 ## 3. DAO y repositorio
 
@@ -111,6 +115,8 @@ classDiagram
 
 Cada implementación es lo que has hecho en una unidad: `JuegoRepositorioFicheros` (UD01), `JuegoRepositorioJdbc` (UD02), `JuegoRepositorioJpa` (UD03), `JuegoRepositorioObjectDb` (UD04) y `JuegoRepositorioMongo` (UD05). Un detalle importante: las excepciones de cada tecnología (`IOException`, `SQLException`, `PersistenceException`, `MongoException`) **no deben salir** del componente. Se traducen a una excepción propia (`AlmacenException`), o el usuario del componente tendría que conocer el almacén.
 
+{{< practicas "6.3" >}}
+
 ## 4. Elegir la implementación sin recompilar
 
 La aplicación no debe hacer `new JuegoRepositorioJdbc()`: entonces sí conocería el almacén. Hay varias formas de desacoplarla:
@@ -129,7 +135,7 @@ public static JuegoRepositorio crear(Properties cfg) {
 }
 ```
 
-**`ServiceLoader`.** El JDK busca implementaciones de una interfaz declaradas en `META-INF/services/es.ludoteca.JuegoRepositorioProveedor` dentro de los JAR del *classpath*. Añadir un almacén nuevo es añadir un JAR, sin tocar la aplicación. Así se cargan, por ejemplo, los drivers JDBC.
+**`ServiceLoader`.** El JDK busca implementaciones de una interfaz declaradas en `META-INF/services/es.ludoteca.JuegoRepositorioProveedor` dentro de los {{< g "jar" "JAR" >}} del *classpath*. Añadir un almacén nuevo es añadir un JAR, sin tocar la aplicación. Así se cargan, por ejemplo, los drivers JDBC.
 
 **Inyección de dependencias.** Un contenedor (Spring, Jakarta CDI, Guice) crea los objetos y le pasa a cada uno lo que necesita. La clase solo declara lo que necesita en el constructor:
 
@@ -143,6 +149,8 @@ public class PrestamoServicioImpl implements PrestamoServicio {
     }
 }
 ```
+
+{{< practicas "6.4" >}}
 
 ## 5. Herramientas de desarrollo de componentes
 
@@ -166,6 +174,8 @@ public interface JuegoRepository extends JpaRepository<Juego, Integer> {
 }
 ```
 
+{{< practicas "6.5" >}}
+
 ## 6. Probar y documentar
 
 Un componente se entrega **con sus pruebas**. La técnica más potente aquí es escribir **una sola batería de pruebas contra la interfaz** y ejecutarla con cada implementación: si todas pasan las mismas pruebas, son intercambiables de verdad.
@@ -188,9 +198,11 @@ class JuegoRepositorioJdbcTest extends JuegoRepositorioContrato {
 }
 ```
 
-**Testcontainers** arranca un PostgreSQL o un MongoDB de verdad en Docker durante las pruebas y lo destruye al terminar: pruebas realistas sin instalar nada. **Mockito** sirve para lo contrario: probar `PrestamoServicioImpl` con repositorios falsos, sin base de datos.
+**{{< g "testcontainers" "Testcontainers" >}}** arranca un PostgreSQL o un MongoDB de verdad en Docker durante las pruebas y lo destruye al terminar: pruebas realistas sin instalar nada. **Mockito** sirve para lo contrario: probar `PrestamoServicioImpl` con repositorios falsos, sin base de datos.
 
-La documentación de un componente tiene tres partes: **Javadoc** de cada método público (qué hace, parámetros, excepciones), un **README** con cómo se añade como dependencia y se configura, y un **registro de cambios** (`CHANGELOG.md`) con lo que cambia en cada versión.
+La documentación de un componente tiene tres partes: **{{< g "javadoc" "Javadoc" >}}** de cada método público (qué hace, parámetros, excepciones), un **README** con cómo se añade como dependencia y se configura, y un **registro de cambios** (`CHANGELOG.md`) con lo que cambia en cada versión.
+
+{{< practicas "6.6" >}}
 
 ## 7. Empaquetar e integrar
 
@@ -205,6 +217,8 @@ Con Maven, `mvn package` genera `ludoteca-jdbc-1.0.0.jar`; `mvn install` lo copi
 ```
 
 Las versiones siguen **versionado semántico** (MAJOR.MINOR.PATCH): un cambio incompatible en la interfaz sube el MAJOR. La integración en una aplicación consiste en añadir la dependencia, proporcionar la configuración y usar solo la interfaz. Así, la misma biblioteca de la ludoteca puede servir a la aplicación de consola, a una aplicación de escritorio de **Desarrollo de interfaces** o a una app móvil con su API.
+
+{{< practicas "6.7" >}}
 
 ## Autoevaluación
 

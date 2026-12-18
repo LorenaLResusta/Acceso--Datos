@@ -8,20 +8,20 @@ bookToc: true
 
 ## Resumen del tema
 
-Un **fichero** es una secuencia de bytes con nombre que vive en un disco. Un programa que guarda datos en ficheros tiene que decidir tres cosas: **dónde** está el fichero (rutas y directorios), **cómo** se recorre (de principio a fin o saltando a una posición) y **qué formato** tienen los bytes (texto libre, binario, CSV, XML o JSON). Java ofrece clases para todo ello en los paquetes `java.nio.file` y `java.io`, y bibliotecas estándar o muy extendidas para XML y JSON. En esta unidad las usas todas y aprendes a gestionar los errores que siempre aparecen al tocar el disco.
+Un **fichero** es una secuencia de bytes con nombre que vive en un disco. Un programa que guarda datos en ficheros tiene que decidir tres cosas: **dónde** está el fichero (rutas y directorios), **cómo** se recorre (de principio a fin o saltando a una posición) y **qué formato** tienen los bytes (texto libre, binario, {{< g "csv" "CSV" >}}, XML o {{< g "json" "JSON" >}}). Java ofrece clases para todo ello en los paquetes `java.nio.file` y `java.io`, y bibliotecas estándar o muy extendidas para XML y JSON. En esta unidad las usas todas y aprendes a gestionar los errores que siempre aparecen al tocar el disco.
 
 {{< ra "RA1" >}}
 
 > [!TIP]
-> **Desde cero.** Piensa en un fichero como en una cinta: puedes escucharla entera de principio a fin (**acceso secuencial**) o, si sabes en qué minuto está la canción, avanzar hasta ahí (**acceso aleatorio** o directo). El formato es el idioma en que está grabada: si no lo conoces, solo oyes ruido.
+> **Desde cero.** Piensa en un fichero como en una cinta: puedes escucharla entera de principio a fin (**acceso secuencial**) o, si sabes en qué minuto está la canción, avanzar hasta ahí (**{{< g "aleatorio" "acceso aleatorio" >}}** o directo). El formato es el idioma en que está grabada: si no lo conoces, solo oyes ruido.
 
 ### Objetivos de aprendizaje
 
 - Gestionar ficheros y directorios con `Path` y `Files`.
-- Leer y escribir ficheros de texto y binarios con flujos.
+- Leer y escribir ficheros de texto y binarios con {{< g "flujo" "flujos" >}}.
 - Comparar el acceso secuencial y el aleatorio y elegir el adecuado.
 - Serializar objetos y conocer sus riesgos.
-- Leer, crear y transformar documentos XML con DOM, SAX, StAX, JAXB, XPath y XSLT.
+- Leer, crear y transformar documentos XML con {{< g "dom" "DOM" >}}, {{< g "sax" "SAX" >}}, {{< g "stax" "StAX" >}}, {{< g "jaxb" "JAXB" >}}, {{< g "xpath" "XPath" >}} y {{< g "xslt" "XSLT" >}}.
 - Convertir objetos a JSON y de JSON a objetos.
 - Prever y gestionar las excepciones de entrada/salida.
 
@@ -29,7 +29,7 @@ Un **fichero** es una secuencia de bytes con nombre que vive en un disco. Un pro
 
 ## 1. Rutas, ficheros y directorios
 
-Desde Java 7 la forma moderna de trabajar con el sistema de ficheros es **NIO.2**: la interfaz `Path` representa una ruta y la clase `Files` tiene métodos estáticos para todo lo demás. La clase antigua `java.io.File` sigue existiendo y la verás en código heredado, pero sus métodos devuelven `false` en vez de explicar el error.
+Desde Java 7 la forma moderna de trabajar con el sistema de ficheros es **{{< g "nio2" "NIO.2" >}}**: la interfaz `Path` representa una ruta y la clase `Files` tiene métodos estáticos para todo lo demás. La clase antigua `java.io.File` sigue existiendo y la verás en código heredado, pero sus métodos devuelven `false` en vez de explicar el error.
 
 ```java
 Path datos = Path.of("datos");                 // ruta relativa al directorio de trabajo
@@ -61,9 +61,11 @@ try (Stream<Path> todo = Files.walk(datos)) {              // recursivo
 ```
 
 > [!WARNING]
-> `Files.list` y `Files.walk` devuelven un `Stream` que **mantiene abierto el directorio**. Úsalos siempre dentro de un *try-with-resources* o acabarás con el error «Too many open files».
+> `Files.list` y `Files.walk` devuelven un `Stream` que **mantiene abierto el directorio**. Úsalos siempre dentro de un *{{< g "trywith" "try-with-resources" >}}* o acabarás con el error «Too many open files».
 
 Los **atributos** (tamaño, fechas, permisos, propietario) se leen con `Files.readAttributes(ruta, BasicFileAttributes.class)` o, en Linux, con `PosixFileAttributes`.
+
+{{< practicas "1.1" >}}
 
 ## 2. Flujos: bytes y caracteres
 
@@ -74,7 +76,7 @@ Un **flujo** (*stream*) es un canal por el que pasan datos en un solo sentido. J
 | Flujos de bytes | byte (8 bits) | `InputStream`, `OutputStream` | `FileInputStream`, `BufferedInputStream`, `DataOutputStream`, `ObjectOutputStream` |
 | Flujos de caracteres | `char` (texto) | `Reader`, `Writer` | `FileReader`, `BufferedReader`, `InputStreamReader`, `PrintWriter` |
 
-Los flujos se **encadenan**: uno abre el fichero y otro, por encima, añade un *buffer*, convierte a texto o lee tipos primitivos. Es el patrón *decorator*.
+Los flujos se **encadenan**: uno abre el fichero y otro, por encima, añade un *{{< g "buffer" "buffer" >}}*, convierte a texto o lee tipos primitivos. Es el patrón *{{< g "decorator" "decorator" >}}*.
 
 ```mermaid
 flowchart LR
@@ -83,7 +85,7 @@ flowchart LR
 
 ### Ficheros de texto
 
-Para texto, especifica **siempre la codificación**. Si no lo haces, Java usa la del sistema (desde Java 18 es UTF-8 por defecto, pero no en versiones anteriores) y las tildes se rompen al cambiar de ordenador.
+Para texto, especifica **siempre la codificación**. Si no lo haces, Java usa la del sistema (desde Java 18 es {{< g "utf8" "UTF-8" >}} por defecto, pero no en versiones anteriores) y las tildes se rompen al cambiar de ordenador.
 
 ```java
 // Leer línea a línea, sin cargar el fichero entero
@@ -121,6 +123,8 @@ try (DataOutputStream out = new DataOutputStream(
 
 Se lee con `DataInputStream` **en el mismo orden**. Si lees un `int` donde había un `UTF`, no hay error: obtienes basura.
 
+{{< practicas "1.2" >}}
+
 ## 3. Acceso secuencial y acceso aleatorio
 
 | | Secuencial | Aleatorio (directo) |
@@ -151,9 +155,11 @@ try (RandomAccessFile raf = new RandomAccessFile("socios.dat", "rw")) {
 > [!NOTE]
 > Así funcionaban las primeras bases de datos y así siguen funcionando por dentro: SQLite o PostgreSQL guardan las tablas en **páginas de tamaño fijo** y saltan a ellas con acceso directo.
 
+{{< practicas "1.3" >}}
+
 ## 4. Serialización de objetos
 
-La **serialización** convierte un objeto (y todos los que referencia) en bytes. La clase tiene que implementar `Serializable`:
+La **{{< g "serializacion" "serialización" >}}** convierte un objeto (y todos los que referencia) en bytes. La clase tiene que implementar `Serializable`:
 
 ```java
 public class Juego implements Serializable {
@@ -176,6 +182,8 @@ Es cómodo, pero tiene tres problemas serios: el formato **solo lo entiende Java
 > [!CAUTION]
 > No deserialices nunca con `ObjectInputStream` un fichero que venga de fuera (una subida de un usuario, una petición de red). Para intercambiar datos usa formatos de texto como JSON o XML. Si no hay más remedio, limita las clases permitidas con un `ObjectInputFilter`.
 
+{{< practicas "1.4" >}}
+
 ## 5. CSV
 
 CSV (*comma-separated values*) es texto con un registro por línea y los campos separados por comas (o por punto y coma, en las configuraciones regionales que usan la coma como separador decimal, como la española). Parece trivial, pero hay trampas: campos con el propio separador o con saltos de línea van **entre comillas**, y las comillas dentro de un campo se **duplican**. Lo describe la [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180).
@@ -188,9 +196,11 @@ id;titulo;categorias
 
 Para ficheros sencillos basta con `split`. Para ficheros reales, usa una biblioteca como **Apache Commons CSV** u **OpenCSV**, que resuelven las comillas por ti.
 
+{{< practicas "1.5" >}}
+
 ## 6. XML
 
-**XML** (*eXtensible Markup Language*) representa datos como un árbol de **elementos** con **atributos** y **texto**. Es más verboso que JSON, pero tiene ventajas que siguen siendo importantes: esquemas para validar (**XSD**), espacios de nombres, un lenguaje de consulta (**XPath**) y otro de transformación (**XSLT**). Lo usan Maven (`pom.xml`), Android (*layouts*), las facturas electrónicas o los ficheros de Office por dentro.
+**XML** (*eXtensible Markup Language*) representa datos como un árbol de **elementos** con **atributos** y **texto**. Es más verboso que JSON, pero tiene ventajas que siguen siendo importantes: esquemas para validar (**{{< g "xsd" "XSD" >}}**), espacios de nombres, un lenguaje de consulta (**XPath**) y otro de transformación (**XSLT**). Lo usan {{< g "maven" "Maven" >}} (`pom.xml`), Android (*layouts*), las facturas electrónicas o los ficheros de Office por dentro.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -289,9 +299,11 @@ xslt.transform(new StreamSource(Path.of("juegos.xml").toFile()),
 > [!CAUTION]
 > Los parsers XML de Java resuelven por defecto **entidades externas**: un XML malicioso puede hacer que tu programa lea `/etc/passwd` o llame a otra máquina (ataque **XXE**). Si procesas XML que no has generado tú, desactívalo: `dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)`.
 
+{{< practicas "1.6" >}}
+
 ## 7. JSON
 
-**JSON** es hoy el formato de intercambio más usado, sobre todo en APIs web. Solo tiene objetos `{}`, arrays `[]`, cadenas, números, booleanos y `null`. Java no trae un parser de JSON en el JDK estándar; la biblioteca más usada es **Jackson** (también existen Gson y la especificación Jakarta JSON-B).
+**JSON** es hoy el formato de intercambio más usado, sobre todo en APIs web. Solo tiene objetos `{}`, arrays `[]`, cadenas, números, booleanos y `null`. Java no trae un parser de JSON en el JDK estándar; la biblioteca más usada es **{{< g "jackson" "Jackson" >}}** (también existen Gson y la especificación Jakarta JSON-B).
 
 ```java
 ObjectMapper om = new ObjectMapper().registerModule(new JavaTimeModule());
@@ -315,6 +327,8 @@ JsonNode arbol = om.readTree(Path.of("prestamos.json").toFile());               
 | Consulta y transformación | no | XPath, XQuery, XSLT | JSONPath, jq |
 | Uso típico | hojas de cálculo, exportaciones | documentos, configuración, administración pública | APIs web, configuración, bases documentales |
 
+{{< practicas "1.7" >}}
+
 ## 8. Excepciones y pruebas
 
 Todo lo que toca el disco puede fallar: el fichero no existe, no hay permiso, el disco está lleno, el formato es incorrecto. En Java casi todo lanza `IOException` (comprobada) o alguna subclase: `NoSuchFileException`, `AccessDeniedException`, `FileAlreadyExistsException`. Los parsers lanzan además `SAXException`, `XMLStreamException`, `JAXBException` o `JsonProcessingException`.
@@ -337,7 +351,7 @@ public List<Socio> leerSocios(Path csv) throws LudotecaException {
 }
 ```
 
-Para **probar** código de ficheros con JUnit 5 usa `@TempDir`: JUnit te da una carpeta temporal vacía y la borra al terminar, así las pruebas no dependen de lo que haya en tu disco.
+Para **probar** código de ficheros con {{< g "junit" "JUnit" >}} 5 usa `@TempDir`: JUnit te da una carpeta temporal vacía y la borra al terminar, así las pruebas no dependen de lo que haya en tu disco.
 
 ```java
 @Test
@@ -348,7 +362,9 @@ void escribeYLeeElMismoSocio(@TempDir Path dir) throws Exception {
 }
 ```
 
-Documenta las clases públicas con **Javadoc** (`/** ... */`) y genera la documentación con `mvn javadoc:javadoc`.
+Documenta las clases públicas con **{{< g "javadoc" "Javadoc" >}}** (`/** ... */`) y genera la documentación con `mvn javadoc:javadoc`.
+
+{{< practicas "1.8" >}}
 
 ## Autoevaluación
 
