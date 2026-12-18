@@ -26,6 +26,8 @@ bookToc: true
 
 {{< practica num="2.1" tipo="Guiada" duracion="1,5 h" nivel="1" ra="RA2: a, b" entorno="Java 21 · H2 2.3" entrega="p2_1/ + respuestas en README.md" >}}
 
+{{< teoria "2.1" >}}
+
 #### Objetivo
 
 Crear una base de datos H2 desde Java y verla con un cliente externo.
@@ -56,9 +58,11 @@ Crear una base de datos H2 desde Java y verla con un cliente externo.
 
 {{< practica num="2.2" tipo="Guiada" duracion="2,5 h" nivel="1" ra="RA2: b, c, d" entorno="H2 · PostgreSQL 17 · MariaDB 11 en Docker" entrega="p2_2/" >}}
 
+{{< teoria "2.2" >}}
+
 #### Objetivo
 
-Elegir el driver adecuado, conectarse a un gestor embebido y a dos de servidor, y aislar los datos de conexión del código.
+Elegir el {{< g "driver" "driver" >}} adecuado, conectarse a un gestor embebido y a dos de servidor, y aislar los datos de conexión del código.
 
 #### Desarrollo
 
@@ -84,6 +88,8 @@ Elegir el driver adecuado, conectarse a un gestor embebido y a dos de servidor, 
 ## Práctica 2.3 · La estructura desde Java
 
 {{< practica num="2.3" tipo="Guiada" duracion="2 h" nivel="2" ra="RA2: e" entorno="PostgreSQL 17 · H2" entrega="p2_3/ + schema.sql" >}}
+
+{{< teoria "2.3" >}}
 
 #### Objetivo
 
@@ -114,6 +120,8 @@ Definir la estructura de la base de datos de la ludoteca desde la aplicación y 
 
 {{< practica num="2.4" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA2: f, i" entorno="PostgreSQL 17" entrega="p2_4/" >}}
 
+{{< teoria "2.4" >}}
+
 #### Objetivo
 
 Modificar el contenido de la base de datos con `PreparedStatement`, lotes y cierre correcto de los recursos.
@@ -126,7 +134,7 @@ Modificar el contenido de la base de datos con `PreparedStatement`, lotes y cier
 2. **Altas.** `insertar(Socio)` devuelve el socio con el id generado.
 3. **Cambios y bajas.** `actualizarEmail(id, email)` y `borrar(id)` devuelven si se ha encontrado la fila. ¿Qué ocurre al borrar un socio con préstamos? Captura la `SQLException` por violación de clave ajena y conviértela en un mensaje para el usuario.
 4. **Carga masiva.** Importa los 300 juegos del CSV de la práctica 1.4 con `addBatch`. Mide el tiempo con y sin lotes.
-5. **Recursos.** Ejecuta 2 000 consultas **sin cerrar** los `PreparedStatement` y observa en PostgreSQL `SELECT count(*) FROM pg_stat_activity`. Repite con *try-with-resources*.
+5. **Recursos.** Ejecuta 2 000 consultas **sin cerrar** los `PreparedStatement` y observa en PostgreSQL `SELECT count(*) FROM pg_stat_activity`. Repite con *{{< g "trywith" "try-with-resources" >}}*.
 
 {{% /steps %}}
 
@@ -142,6 +150,8 @@ Modificar el contenido de la base de datos con `PreparedStatement`, lotes y cier
 ## Práctica 2.5 · Consultas e informes
 
 {{< practica num="2.5" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA2: g, h, i" entorno="PostgreSQL 17" entrega="p2_5/" >}}
+
+{{< teoria "2.5" >}}
 
 #### Objetivo
 
@@ -172,9 +182,11 @@ Desarrollar consultas parametrizadas y guardar sus resultados en objetos del mod
 
 {{< practica num="2.6" tipo="Reto" duracion="2,5 h" nivel="3" ra="RA2: j" entorno="PostgreSQL 17 · hilos de Java" entrega="p2_6/ + explicación" >}}
 
+{{< teoria "2.6" >}}
+
 #### Objetivo
 
-Comprobar por qué hacen falta las transacciones y resolver un problema real de concurrencia.
+Comprobar por qué hacen falta las {{< g "transaccion" "transacciones" >}} y resolver un problema real de concurrencia.
 
 #### Desarrollo
 
@@ -197,9 +209,11 @@ Te damos un método `prestar(socio, juego)` que primero comprueba con un `SELECT
 
 {{< practica num="2.7" tipo="Autónoma" duracion="2 h" nivel="2" ra="RA2: d, k" entorno="PostgreSQL 17 · HikariCP" entrega="p2_7/" >}}
 
+{{< teoria "2.7" >}}
+
 #### Objetivo
 
-Llamar a funciones del gestor desde Java y sustituir `DriverManager` por un pool de conexiones.
+Llamar a funciones del gestor desde Java y sustituir `DriverManager` por un {{< g "pool" "pool de conexiones" >}}.
 
 #### Desarrollo
 
@@ -217,4 +231,6 @@ Crea en PostgreSQL la función `prestamos_abiertos(socio)` y un procedimiento `d
 
 {{< practica etiqueta="Proyecto" num="UD02" tipo="Proyecto" duracion="0,5 h" nivel="2" ra="RA2: d, e, f, h, j, k" entorno="H2 · PostgreSQL" entrega="ludoteca/ con etiqueta ud02" >}}
 
-Cambia el almacén de la [Ludoteca Turia](/guia/proyecto-ludoteca/) a una base de datos relacional. La aplicación funciona con H2 por defecto y con PostgreSQL cambiando solo `db.properties`. El préstamo se hace en una transacción que respeta las tres reglas del negocio. La comprobación de los préstamos abiertos llama a la función `prestamos_abiertos` de la práctica 2.7. La opción 5 importa el catálogo XML y el CSV de la UD01 a las tablas.
+{{< teoria "2.P" >}}
+
+Cambia el almacén de la [Ludoteca Turia](/guia/proyecto-ludoteca/) a una base de datos relacional. La aplicación funciona con H2 por defecto y con PostgreSQL cambiando solo `db.properties`. El préstamo se hace en una {{< g "transaccion" "transacción" >}} que respeta las tres reglas del negocio. La comprobación de los préstamos abiertos llama a la función `prestamos_abiertos` de la práctica 2.7. La opción 5 importa el catálogo XML y el CSV de la UD01 a las tablas.

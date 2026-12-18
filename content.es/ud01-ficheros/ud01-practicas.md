@@ -27,6 +27,8 @@ bookToc: true
 
 {{< practica num="1.1" tipo="Guiada" duracion="2 h" nivel="1" ra="RA1: a, f" entorno="Java 21 · Maven" entrega="p1_1/ (proyecto Maven)" >}}
 
+{{< teoria "1.1" >}}
+
 #### Objetivo
 
 Recorrer, crear, copiar y borrar ficheros y directorios con `Path` y `Files`.
@@ -35,8 +37,8 @@ Recorrer, crear, copiar y borrar ficheros y directorios con `Path` y `Files`.
 
 {{% steps %}}
 
-1. **Proyecto.** Crea un proyecto Maven `p1_1` con `maven.compiler.release` 21 y una clase `Explorador` con `main`.
-2. **Listar.** El programa recibe una ruta como argumento y muestra su contenido en forma de árbol (sangría por nivel), con el tamaño de cada fichero y la fecha de última modificación. Usa `Files.walk` dentro de un *try-with-resources*.
+1. **Proyecto.** Crea un proyecto {{< g "maven" "Maven" >}} `p1_1` con `maven.compiler.release` 21 y una clase `Explorador` con `main`.
+2. **Listar.** El programa recibe una ruta como argumento y muestra su contenido en forma de árbol (sangría por nivel), con el tamaño de cada fichero y la fecha de última modificación. Usa `Files.walk` dentro de un *{{< g "trywith" "try-with-resources" >}}*.
 3. **Resumen.** Al final muestra el número de ficheros, de carpetas, el tamaño total y las tres extensiones más frecuentes.
 4. **Operaciones.** Añade un menú: crear carpeta, copiar un fichero, mover, borrar (pidiendo confirmación) y buscar por nombre con comodines (`PathMatcher` con `glob:*.csv`).
 5. **Errores.** Prueba con una ruta que no existe, con una carpeta sin permiso de lectura (`chmod 000`) y con un destino que ya existe. Cada caso debe dar un mensaje claro, distinto y sin traza de pila.
@@ -55,6 +57,8 @@ Recorrer, crear, copiar y borrar ficheros y directorios con `Path` y `Files`.
 ## Práctica 1.2 · Texto contra binario
 
 {{< practica num="1.2" tipo="Guiada" duracion="1,5 h" nivel="1" ra="RA1: b, f" entorno="Java 21" entrega="p1_2/ + tabla en README.md" >}}
+
+{{< teoria "1.2" >}}
 
 #### Objetivo
 
@@ -75,7 +79,7 @@ Comparar el tamaño y la velocidad de un mismo conjunto de datos guardado como t
 #### Lista de comprobación
 
 - [ ] Tabla con tamaño y tiempos de los tres casos.
-- [ ] Explicación de por qué el *buffer* cambia tanto el tiempo.
+- [ ] Explicación de por qué el *{{< g "buffer" "buffer" >}}* cambia tanto el tiempo.
 - [ ] Captura del volcado hexadecimal con un registro señalado.
 
 ---
@@ -83,6 +87,8 @@ Comparar el tamaño y la velocidad de un mismo conjunto de datos guardado como t
 ## Práctica 1.3 · Fichero de socios con acceso directo
 
 {{< practica num="1.3" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA1: b, f" entorno="Java 21" entrega="p1_3/" >}}
+
+{{< teoria "1.3" >}}
 
 #### Objetivo
 
@@ -113,9 +119,11 @@ Construir un fichero de registros de longitud fija y consultarlo y modificarlo c
 
 {{< practica num="1.4" tipo="Autónoma" duracion="1,5 h" nivel="2" ra="RA1: f" entorno="Java 21 · Apache Commons CSV" entrega="p1_4/ + informe de errores" >}}
 
+{{< teoria "1.4" >}}
+
 #### Objetivo
 
-Leer un CSV real, con comillas, campos vacíos y líneas mal formadas, sin que el programa se detenga.
+Leer un {{< g "csv" "CSV" >}} real, con comillas, campos vacíos y líneas mal formadas, sin que el programa se detenga.
 
 #### Desarrollo
 
@@ -137,9 +145,11 @@ Te damos `juegos_donados.csv`, 300 juegos que ha recibido la ludoteca, exportado
 
 {{< practica num="1.5" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA1: c, d, f" entorno="Java 21 · DOM · StAX" entrega="p1_5/ + juegos.xml" >}}
 
+{{< teoria "1.5" >}}
+
 #### Objetivo
 
-Leer, modificar y escribir el catálogo de juegos en XML con DOM, y leerlo de nuevo con StAX.
+Leer, modificar y escribir el catálogo de juegos en XML con {{< g "dom" "DOM" >}}, y leerlo de nuevo con {{< g "stax" "StAX" >}}.
 
 #### Desarrollo
 
@@ -148,7 +158,7 @@ Leer, modificar y escribir el catálogo de juegos en XML con DOM, y leerlo de nu
 1. Escribe a mano `juegos.xml` con cinco juegos siguiendo la estructura de la teoría (atributos `id` y `edad`, elementos `titulo`, `jugadores`, `categoria`).
 2. **Lectura con DOM.** Muestra una tabla con título, jugadores y categorías.
 3. **Modificación con DOM.** Añade un juego, cambia la edad de otro y borra un tercero. Guarda el resultado con sangría.
-4. **Consulta con XPath.** Lista los juegos para 2 jugadores (`jugadores[@min<=2 and @max>=2]`).
+4. **Consulta con {{< g "xpath" "XPath" >}}.** Lista los juegos para 2 jugadores (`jugadores[@min<=2 and @max>=2]`).
 5. **Lectura con StAX.** Cuenta cuántos juegos hay por categoría sin cargar el árbol.
 6. **Validación.** Escribe un `juegos.xsd` y valida el documento con `SchemaFactory` antes de leerlo. Rompe el XML a propósito y comprueba el mensaje.
 
@@ -160,13 +170,15 @@ Leer, modificar y escribir el catálogo de juegos en XML con DOM, y leerlo de nu
 - [ ] XML modificado y guardado con sangría.
 - [ ] Consulta XPath correcta.
 - [ ] Recuento por categoría con StAX.
-- [ ] XSD y validación con un error provocado.
+- [ ] {{< g "xsd" "XSD" >}} y validación con un error provocado.
 
 ---
 
 ## Práctica 1.6 · De objetos a XML con JAXB
 
 {{< practica num="1.6" tipo="Guiada" duracion="1,5 h" nivel="2" ra="RA1: d" entorno="Java 21 · Jakarta XML Binding 4" entrega="p1_6/" >}}
+
+{{< teoria "1.6" >}}
 
 #### Objetivo
 
@@ -178,7 +190,7 @@ Enlazar las clases del modelo con el XML del catálogo mediante anotaciones.
 
 1. Añade al `pom.xml` `jakarta.xml.bind-api` y su implementación `org.glassfish.jaxb:jaxb-runtime`.
 2. Anota `Catalogo` y `Juego` para que lean **exactamente** el `juegos.xml` de la práctica anterior (atributos como atributos, listas de categorías).
-3. Lee el catálogo, añade un juego desde Java y guárdalo. Compara el XML con el que generaste con DOM.
+3. Lee el catálogo, añade un juego desde Java y guárdalo. Compara el XML con el que generaste con {{< g "dom" "DOM" >}}.
 4. Usa un `XmlAdapter` para guardar una fecha de alta con formato `dd/MM/yyyy`.
 
 {{% /steps %}}
@@ -195,9 +207,11 @@ Enlazar las clases del modelo con el XML del catálogo mediante anotaciones.
 
 {{< practica num="1.7" tipo="Guiada" duracion="2 h" nivel="3" ra="RA1: e" entorno="Java 21 · XSLT 1.0 · Jackson" entrega="p1_7/ + catalogo.html + juegos.json" >}}
 
+{{< teoria "1.7" >}}
+
 #### Objetivo
 
-Convertir la información del catálogo XML a otros formatos: HTML con XSLT y JSON con Jackson.
+Convertir la información del catálogo XML a otros formatos: HTML con {{< g "xslt" "XSLT" >}} y {{< g "json" "JSON" >}} con {{< g "jackson" "Jackson" >}}.
 
 #### Desarrollo
 
@@ -205,9 +219,9 @@ Convertir la información del catálogo XML a otros formatos: HTML con XSLT y JS
 
 1. Escribe `catalogo-html.xsl`, que genere una página HTML con una tabla de juegos ordenada por título (`xsl:sort`) y la edad mínima destacada si es menor de 8.
 2. Aplica la transformación desde Java y abre el HTML en el navegador.
-3. Lee el XML con JAXB y escribe los mismos objetos en `juegos.json` con Jackson.
+3. Lee el XML con {{< g "jaxb" "JAXB" >}} y escribe los mismos objetos en `juegos.json` con Jackson.
 4. Haz el camino inverso: lee `juegos.json` y genera `juegos2.xml`. Comprueba con un `diff` que el contenido coincide.
-5. Exporta además a CSV. Rellena en el README una tabla con el tamaño de los cuatro ficheros.
+5. Exporta además a {{< g "csv" "CSV" >}}. Rellena en el README una tabla con el tamaño de los cuatro ficheros.
 
 {{% /steps %}}
 
@@ -223,13 +237,15 @@ Convertir la información del catálogo XML a otros formatos: HTML con XSLT y JS
 
 {{< practica num="1.8" tipo="Autónoma" duracion="1 h" nivel="2" ra="RA1: g" entorno="JUnit 5 · Javadoc" entrega="p1_7/ con pruebas y docs" >}}
 
+{{< teoria "1.8" >}}
+
 #### Objetivo
 
 Probar automáticamente las conversiones de la práctica anterior y documentarlas.
 
 #### Desarrollo
 
-Escribe al menos **seis pruebas** JUnit con `@TempDir`: lectura de un XML válido, de uno inválido (debe lanzar tu excepción), ida y vuelta XML → JSON → XML, CSV con comillas, fichero inexistente y fichero vacío. Documenta con Javadoc las clases públicas y genera la documentación con `mvn javadoc:javadoc`.
+Escribe al menos **seis pruebas** {{< g "junit" "JUnit" >}} con `@TempDir`: lectura de un XML válido, de uno inválido (debe lanzar tu excepción), ida y vuelta XML → {{< g "json" "JSON" >}} → XML, {{< g "csv" "CSV" >}} con comillas, fichero inexistente y fichero vacío. Documenta con {{< g "javadoc" "Javadoc" >}} las clases públicas y genera la documentación con `mvn javadoc:javadoc`.
 
 #### Lista de comprobación
 
@@ -242,4 +258,6 @@ Escribe al menos **seis pruebas** JUnit con `@TempDir`: lectura de un XML válid
 
 {{< practica etiqueta="Proyecto" num="UD01" tipo="Proyecto" duracion="0,5 h" nivel="2" ra="RA1: a, d, e, g" entorno="Java 21 · Jackson · JAXB" entrega="ludoteca/ con etiqueta ud01" >}}
 
-Construye la primera versión de la [Ludoteca Turia](/guia/proyecto-ludoteca/): socios en `socios.csv`, juegos en `juegos.xml` (JAXB) y préstamos en `prestamos.json` (Jackson), todo en una carpeta `datos/` que se crea si no existe. El menú tiene todas las opciones del proyecto; la opción 5 exporta el catálogo a HTML con tu XSLT. Al salir se guardan los cambios; si algo falla al guardar, el programa avisa y **no pierde** los datos anteriores (escribe en un temporal y luego usa `Files.move` con `ATOMIC_MOVE`).
+{{< teoria "1.P" >}}
+
+Construye la primera versión de la [Ludoteca Turia](/guia/proyecto-ludoteca/): socios en `socios.csv`, juegos en `juegos.xml` ({{< g "jaxb" "JAXB" >}}) y préstamos en `prestamos.json` ({{< g "jackson" "Jackson" >}}), todo en una carpeta `datos/` que se crea si no existe. El menú tiene todas las opciones del proyecto; la opción 5 exporta el catálogo a HTML con tu {{< g "xslt" "XSLT" >}}. Al salir se guardan los cambios; si algo falla al guardar, el programa avisa y **no pierde** los datos anteriores (escribe en un temporal y luego usa `Files.move` con `ATOMIC_MOVE`).

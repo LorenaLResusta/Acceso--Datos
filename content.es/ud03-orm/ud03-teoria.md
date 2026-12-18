@@ -8,21 +8,21 @@ bookToc: true
 
 ## Resumen del tema
 
-Un **ORM** (*Object-Relational Mapping*) es una herramienta que guarda y recupera objetos en una base de datos relacional sin que escribas el SQL de cada operación. Tú describes la correspondencia entre clases y tablas (con **anotaciones** o con **ficheros XML de mapeo**) y el ORM genera las sentencias, convierte los tipos, sigue las relaciones entre objetos y detecta qué ha cambiado para guardarlo. En Java el estándar es **Jakarta Persistence (JPA)** y su implementación más usada es **Hibernate ORM**. Es lo que hay debajo de Spring Data JPA, que usarás en cuanto hagas una aplicación web con Spring Boot.
+Un **{{< g "orm" "ORM" >}}** (*Object-Relational Mapping*) es una herramienta que guarda y recupera objetos en una base de datos relacional sin que escribas el SQL de cada operación. Tú describes la correspondencia entre clases y tablas (con **anotaciones** o con **ficheros XML de mapeo**) y el ORM genera las sentencias, convierte los tipos, sigue las relaciones entre objetos y detecta qué ha cambiado para guardarlo. En Java el estándar es **Jakarta Persistence ({{< g "jpa" "JPA" >}})** y su implementación más usada es **{{< g "hibernate" "Hibernate" >}} ORM**. Es lo que hay debajo de Spring Data JPA, que usarás en cuanto hagas una aplicación web con Spring Boot.
 
 {{< ra "RA3" >}}
 
 > [!TIP]
-> **Desde cero.** Con JDBC eres tú quien desmonta el objeto `Socio` en columnas y lo vuelve a montar. Con un ORM le das al ORM el plano del mueble (el mapeo) y él lo monta y desmonta cada vez. Sigue habiendo tablas y SQL; simplemente lo escribe otro.
+> **Desde cero.** Con {{< g "jdbc" "JDBC" >}} eres tú quien desmonta el objeto `Socio` en columnas y lo vuelve a montar. Con un ORM le das al ORM el plano del mueble (el mapeo) y él lo monta y desmonta cada vez. Sigue habiendo tablas y SQL; simplemente lo escribe otro.
 
 ### Objetivos de aprendizaje
 
 - Explicar qué problema resuelve un ORM y sus inconvenientes.
 - Instalar y configurar Hibernate como proveedor de JPA.
-- Definir el mapeo de entidades y relaciones con anotaciones y con XML.
+- Definir el mapeo de {{< g "entidad" "entidades" >}} y relaciones con anotaciones y con XML.
 - Aplicar persistencia a los objetos y entender su ciclo de vida.
 - Desarrollar aplicaciones que modifican, recuperan y consultan objetos persistentes.
-- Gestionar transacciones y evitar los errores típicos de rendimiento.
+- Gestionar {{< g "transaccion" "transacciones" >}} y evitar los errores típicos de rendimiento.
 
 ---
 
@@ -36,11 +36,11 @@ Un **ORM** (*Object-Relational Mapping*) es una herramienta que guarda y recuper
 | Navegación de un objeto a otro | Consultas que combinan tablas |
 | Tipos ricos (`LocalDate`, `enum`, objetos valor) | Tipos SQL |
 
-Un ORM resuelve estas diferencias de forma declarativa. Ventajas: mucho menos código, independencia del gestor (cambiar de PostgreSQL a MariaDB es cambiar el dialecto), caché, carga perezosa y detección automática de cambios. Inconvenientes: una capa más que aprender, SQL generado que a veces no es el óptimo y problemas de rendimiento difíciles de ver si no sabes lo que pasa por debajo.
+Un ORM resuelve estas diferencias de forma declarativa. Ventajas: mucho menos código, independencia del gestor (cambiar de PostgreSQL a MariaDB es cambiar el dialecto), caché, {{< g "lazy" "carga perezosa" >}} y detección automática de cambios. Inconvenientes: una capa más que aprender, SQL generado que a veces no es el óptimo y problemas de rendimiento difíciles de ver si no sabes lo que pasa por debajo.
 
 ## 2. JPA e Hibernate
 
-**JPA** es una **especificación**: define las anotaciones (`@Entity`, `@Id`…), la interfaz `EntityManager` y el lenguaje JPQL. Desde 2020 vive en la Eclipse Foundation con el nombre **Jakarta Persistence** y el paquete `jakarta.persistence` (antes `javax.persistence`). Hay varias **implementaciones** (proveedores): **Hibernate ORM**, EclipseLink y OpenJPA. Si programas contra JPA, puedes cambiar de proveedor.
+**JPA** es una **especificación**: define las anotaciones (`@Entity`, `@Id`…), la interfaz `EntityManager` y el lenguaje {{< g "jpql" "JPQL" >}}. Desde 2020 vive en la Eclipse Foundation con el nombre **Jakarta Persistence** y el paquete `jakarta.persistence` (antes `javax.persistence`). Hay varias **implementaciones** (proveedores): **Hibernate ORM**, EclipseLink y OpenJPA. Si programas contra JPA, puedes cambiar de proveedor.
 
 ```mermaid
 flowchart TB
@@ -49,6 +49,8 @@ flowchart TB
     C --> D[JDBC + driver]
     D --> E[(PostgreSQL / H2 / MariaDB)]
 ```
+
+{{< practicas "3.2" >}}
 
 ## 3. Instalación y configuración
 
@@ -95,6 +97,8 @@ EntityManager em = emf.createEntityManager();                                   
 
 > [!WARNING]
 > `drop-and-create` **borra las tablas** en cada arranque: perfecto para practicar, desastroso en producción. En un proyecto real se usa `validate` o `none` y la estructura se gestiona con migraciones (Flyway).
+
+{{< practicas "3.3" >}}
 
 ## 4. Entidades y anotaciones
 
@@ -158,6 +162,8 @@ JPA también admite el mapeo en un fichero `orm.xml`, sin tocar las clases. Es �
 </entity-mappings>
 ```
 
+{{< practicas "3.4" >}}
+
 ## 5. Relaciones
 
 | Relación | Anotación | Ejemplo | En la base de datos |
@@ -203,6 +209,8 @@ En una relación bidireccional, el lado con `mappedBy` es el **inverso**: Hibern
 
 **Herencia.** JPA ofrece tres estrategias: `SINGLE_TABLE` (una tabla con columna discriminadora; rápida, con columnas a `NULL`), `JOINED` (una tabla por clase unida por clave; normalizada, más `JOIN`) y `TABLE_PER_CLASS` (una tabla completa por clase concreta).
 
+{{< practicas "3.5" >}}
+
 ## 6. Ciclo de vida y `EntityManager`
 
 ```mermaid
@@ -216,7 +224,7 @@ stateDiagram-v2
     [*] --> Gestionado: find() / consulta
 ```
 
-El `EntityManager` mantiene un **contexto de persistencia**: el conjunto de objetos **gestionados**. Mientras un objeto está gestionado, cualquier cambio en sus atributos se guarda solo al hacer *commit* (*dirty checking*): **no hay método `update`**.
+El `EntityManager` mantiene un **{{< g "contexto" "contexto de persistencia" >}}**: el conjunto de objetos **gestionados**. Mientras un objeto está gestionado, cualquier cambio en sus atributos se guarda solo al hacer *commit* (*dirty checking*): **no hay método `update`**.
 
 ```java
 EntityManager em = emf.createEntityManager();
@@ -236,6 +244,8 @@ try {
     em.close();
 }
 ```
+
+{{< practicas "3.6" >}}
 
 ## 7. Consultas
 
@@ -276,6 +286,8 @@ List<Juego> r = em.createNativeQuery(
     .getResultList();
 ```
 
+{{< practicas "3.7" >}}
+
 ## 8. Transacciones, carga perezosa y rendimiento
 
 Toda modificación va dentro de una **transacción**. En aplicaciones Java SE (como las nuestras) la controlas tú con `EntityTransaction`; en servidores de aplicaciones o Spring se usa `@Transactional` y la gestiona el contenedor.
@@ -284,10 +296,12 @@ Toda modificación va dentro de una **transacción**. En aplicaciones Java SE (c
 
 **Carga perezosa (*lazy*).** Con `FetchType.LAZY` la colección o el objeto relacionado no se carga hasta que se usa. Ahorra consultas, pero si cierras el `EntityManager` antes de usarlo obtienes `LazyInitializationException`.
 
-**El problema N+1.** Listas 100 préstamos y, para cada uno, muestras el nombre del socio: Hibernate hace 1 consulta para los préstamos y 100 más para los socios. Se resuelve con `JOIN FETCH` en la consulta o con un *entity graph*. Activa `hibernate.show_sql` mientras desarrollas y cuenta las consultas.
+**El {{< g "n1" "problema N+1" >}}.** Listas 100 préstamos y, para cada uno, muestras el nombre del socio: Hibernate hace 1 consulta para los préstamos y 100 más para los socios. Se resuelve con `JOIN FETCH` en la consulta o con un *entity graph*. Activa `hibernate.show_sql` mientras desarrollas y cuenta las consultas.
 
 > [!NOTE]
 > En el mundo profesional casi nadie usa `EntityManager` directamente: **Spring Data JPA** genera los repositorios a partir de interfaces (`List<Juego> findByTituloContaining(String t)`). Pero por debajo es exactamente lo que has visto aquí, y cuando algo va lento o falla, hay que bajar a este nivel.
+
+{{< practicas "3.8" >}}
 
 ## Autoevaluación
 

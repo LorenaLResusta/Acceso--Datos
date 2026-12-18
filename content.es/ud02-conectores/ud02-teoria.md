@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Un **conector** es la pieza de software que permite a un programa enviar órdenes a un gestor de bases de datos y recibir sus respuestas. En Java el estándar es **JDBC** (*Java Database Connectivity*): una API común (`java.sql`) y, por debajo, un **driver** distinto para cada gestor. Con JDBC abres una **conexión**, envías sentencias SQL, recorres los resultados fila a fila y controlas las **transacciones**. Es la base sobre la que se construyen los ORM de la UD03, así que entenderlo bien te ayudará a entender lo que hacen ellos por ti.
+Un **conector** es la pieza de software que permite a un programa enviar órdenes a un gestor de bases de datos y recibir sus respuestas. En Java el estándar es **{{< g "jdbc" "JDBC" >}}** (*Java Database Connectivity*): una API común (`java.sql`) y, por debajo, un **{{< g "driver" "driver" >}}** distinto para cada gestor. Con JDBC abres una **conexión**, envías sentencias SQL, recorres los resultados fila a fila y controlas las **{{< g "transaccion" "transacciones" >}}**. Es la base sobre la que se construyen los {{< g "orm" "ORM" >}} de la UD03, así que entenderlo bien te ayudará a entender lo que hacen ellos por ti.
 
 {{< ra "RA2" >}}
 
@@ -18,12 +18,12 @@ Un **conector** es la pieza de software que permite a un programa enviar órdene
 ### Objetivos de aprendizaje
 
 - Valorar las ventajas e inconvenientes de usar conectores.
-- Distinguir los gestores embebidos de los de servidor y usar ambos.
+- Distinguir los {{< g "embebido" "gestores embebidos" >}} de los de servidor y usar ambos.
 - Elegir el driver adecuado y establecer la conexión.
 - Crear la estructura de la base de datos desde Java.
 - Insertar, modificar, borrar y consultar datos con sentencias preparadas.
 - Liberar los objetos JDBC cuando ya no se necesitan.
-- Gestionar transacciones y ejecutar procedimientos almacenados.
+- Gestionar transacciones y ejecutar {{< g "almacenado" "procedimientos almacenados" >}}.
 
 ---
 
@@ -56,6 +56,8 @@ flowchart TB
 
 Los drivers actuales son de **tipo 4**: están escritos en Java y hablan directamente el protocolo de red del gestor. Solo hay que añadirlos al `pom.xml`; desde JDBC 4 se registran solos y ya no hace falta el antiguo `Class.forName("...")`.
 
+{{< practicas "2.2" >}}
+
 ## 3. Gestores embebidos y de servidor
 
 | | Embebido | De servidor (independiente) |
@@ -67,6 +69,8 @@ Los drivers actuales son de **tipo 4**: están escritos en Java y hablan directa
 | **Uso típico** | apps de escritorio y móviles, pruebas automáticas, prototipos | aplicaciones web y empresariales |
 
 SQLite es, con diferencia, el gestor más instalado del mundo: va dentro de cada móvil Android e iPhone y de cada navegador. Cuando programes una app Android en **Programación multimedia y dispositivos móviles**, guardarás datos en SQLite.
+
+{{< practicas "2.3" >}}
 
 ## 4. Conectarse
 
@@ -93,6 +97,8 @@ try (Connection con = DriverManager.getConnection(url, user, pass)) {
 
 > [!WARNING]
 > No escribas usuario y contraseña en el código: acaban en Git. Léelos de **variables de entorno** o de un fichero de configuración que esté en `.gitignore`.
+
+{{< practicas "2.4" >}}
 
 ## 5. Definir la estructura
 
@@ -128,6 +134,8 @@ try (Statement st = con.createStatement()) {
 
 En proyectos reales la estructura no se crea «a mano» en el arranque, sino con **migraciones** versionadas (Flyway o Liquibase): ficheros `V1__crear_tablas.sql`, `V2__añadir_telefono.sql`… que se aplican en orden y quedan registrados.
 
+{{< practicas "2.5" >}}
+
 ## 6. Modificar datos: `PreparedStatement`
 
 Para insertar, modificar o borrar se usa **siempre** `PreparedStatement`: la sentencia lleva `?` en lugar de los valores y estos se pasan aparte, con su tipo.
@@ -144,12 +152,14 @@ try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED
 }
 ```
 
-Tiene tres ventajas sobre concatenar cadenas: el gestor puede **reutilizar** el plan de ejecución, los tipos se convierten bien (fechas, decimales, `null`) y, sobre todo, **evita la inyección SQL**.
+Tiene tres ventajas sobre concatenar cadenas: el gestor puede **reutilizar** el plan de ejecución, los tipos se convierten bien (fechas, decimales, `null`) y, sobre todo, **evita la {{< g "inyeccion" "inyección SQL" >}}**.
 
 > [!CAUTION]
 > Nunca construyas SQL concatenando lo que escribe el usuario: `"SELECT * FROM socio WHERE email = '" + email + "'"`. Si alguien escribe `' OR '1'='1`, la consulta devuelve todos los socios; con otras cadenas puede borrar tablas. La inyección SQL lleva años entre los riesgos más graves del [OWASP Top 10](https://owasp.org/Top10/).
 
 Para muchas filas, agrupa con **lotes** (`addBatch` y `executeBatch`): una sola ida y vuelta al servidor para cientos de inserciones.
+
+{{< practicas "2.6" >}}
 
 ## 7. Consultar: `ResultSet`
 
@@ -185,9 +195,11 @@ El `ResultSet` puede ser **desplazable** (`TYPE_SCROLL_INSENSITIVE`, con `previo
 
 Los **metadatos** te dan información sin conocer la consulta de antemano: `ResultSetMetaData` (número, nombre y tipo de las columnas) y `DatabaseMetaData` (tablas, claves, versión del gestor). Con ellos se programa, por ejemplo, un visor genérico de tablas.
 
+{{< practicas "2.7" >}}
+
 ## 8. Liberar los objetos
 
-`Connection`, `Statement` y `ResultSet` ocupan recursos **en el servidor** (sesiones, cursores, memoria). Si no se cierran, el gestor acaba rechazando conexiones. Todos implementan `AutoCloseable`, así que la forma correcta es *try-with-resources*, que los cierra en orden inverso aunque haya excepción.
+`Connection`, `Statement` y `ResultSet` ocupan recursos **en el servidor** (sesiones, cursores, memoria). Si no se cierran, el gestor acaba rechazando conexiones. Todos implementan `AutoCloseable`, así que la forma correcta es *{{< g "trywith" "try-with-resources" >}}*, que los cierra en orden inverso aunque haya excepción.
 
 ```java
 try (Connection con = ds.getConnection();
@@ -197,9 +209,11 @@ try (Connection con = ds.getConnection();
 }   // aquí se cierran rs, ps y con, en ese orden
 ```
 
+{{< practicas "2.8" >}}
+
 ## 9. Transacciones
 
-Una **transacción** es un grupo de operaciones que se hacen **todas o ninguna**. Prestar un juego implica comprobar que el socio no tiene tres préstamos, comprobar que el juego está libre e insertar el préstamo: si dos personas prestan el mismo juego a la vez, el resultado tiene que seguir siendo correcto. Las transacciones cumplen las propiedades **ACID**: atomicidad, consistencia, aislamiento y durabilidad.
+Una **transacción** es un grupo de operaciones que se hacen **todas o ninguna**. Prestar un juego implica comprobar que el socio no tiene tres préstamos, comprobar que el juego está libre e insertar el préstamo: si dos personas prestan el mismo juego a la vez, el resultado tiene que seguir siendo correcto. Las transacciones cumplen las propiedades **{{< g "acid" "ACID" >}}**: atomicidad, consistencia, aislamiento y durabilidad.
 
 Por defecto JDBC está en modo **autocommit**: cada sentencia es una transacción. Para agrupar:
 
@@ -232,6 +246,8 @@ try {
 
 Con `setSavepoint` puedes deshacer solo una parte, y con `setTransactionIsolation` eliges el **nivel de aislamiento** (`READ_COMMITTED`, `REPEATABLE_READ`, `SERIALIZABLE`): cuanto más alto, menos anomalías entre transacciones concurrentes y más bloqueos.
 
+{{< practicas "2.9" >}}
+
 ## 10. Procedimientos almacenados
 
 Un **procedimiento almacenado** o una función es código que vive en el propio gestor (PL/pgSQL en PostgreSQL, SQL/PSM en MariaDB). Se llama con `CallableStatement`:
@@ -254,9 +270,11 @@ try (CallableStatement cs = con.prepareCall("{? = call prestamos_abiertos(?)}"))
 
 Centralizan reglas de negocio cerca de los datos y reducen viajes por la red, pero atan la aplicación a un gestor concreto y son más difíciles de versionar y probar.
 
+{{< practicas "2.10" >}}
+
 ## 11. Pool de conexiones
 
-Abrir una conexión cuesta decenas de milisegundos (red, autenticación, sesión). Una aplicación con muchos usuarios no puede abrir una por petición. Un **pool** mantiene unas cuantas conexiones abiertas y las presta: `close()` no cierra la conexión, la devuelve al pool. En Java el más usado es **HikariCP**, y se usa a través de la interfaz estándar `DataSource`:
+Abrir una conexión cuesta decenas de milisegundos (red, autenticación, sesión). Una aplicación con muchos usuarios no puede abrir una por petición. Un **{{< g "pool" "pool" >}}** mantiene unas cuantas conexiones abiertas y las presta: `close()` no cierra la conexión, la devuelve al pool. En Java el más usado es **{{< g "hikari" "HikariCP" >}}**, y se usa a través de la interfaz estándar `DataSource`:
 
 ```java
 HikariConfig cfg = new HikariConfig();
@@ -268,6 +286,8 @@ DataSource ds = new HikariDataSource(cfg);
 
 try (Connection con = ds.getConnection()) { /* ... */ }   // préstamo y devolución al pool
 ```
+
+{{< practicas "2.11" >}}
 
 ## Autoevaluación
 

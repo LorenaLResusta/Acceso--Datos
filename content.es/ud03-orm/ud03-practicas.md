@@ -26,9 +26,11 @@ bookToc: true
 
 {{< practica num="3.1" tipo="Guiada" duracion="2 h" nivel="1" ra="RA3: a, b" entorno="Java 21 · Hibernate ORM 7 · H2 · PostgreSQL 17" entrega="p3_1/" >}}
 
+{{< teoria "3.1" >}}
+
 #### Objetivo
 
-Añadir Hibernate a un proyecto Maven y configurar dos unidades de persistencia.
+Añadir {{< g "hibernate" "Hibernate" >}} a un proyecto {{< g "maven" "Maven" >}} y configurar dos unidades de persistencia.
 
 #### Desarrollo
 
@@ -44,7 +46,7 @@ Añadir Hibernate a un proyecto Maven y configurar dos unidades de persistencia.
 
 #### Lista de comprobación
 
-- [ ] Árbol de dependencias con la versión de JPA.
+- [ ] Árbol de dependencias con la versión de {{< g "jpa" "JPA" >}}.
 - [ ] Dos unidades de persistencia que arrancan.
 - [ ] Contraseña fuera del `persistence.xml`.
 
@@ -54,9 +56,11 @@ Añadir Hibernate a un proyecto Maven y configurar dos unidades de persistencia.
 
 {{< practica num="3.2" tipo="Guiada" duracion="2 h" nivel="1" ra="RA3: c, d" entorno="Hibernate ORM 7 · H2" entrega="p3_2/ + SQL generado" >}}
 
+{{< teoria "3.2" >}}
+
 #### Objetivo
 
-Mapear la clase `Juego` con anotaciones y con XML, y ver el SQL que genera Hibernate.
+Mapear la clase `Juego` con anotaciones y con XML, y ver el SQL que genera {{< g "hibernate" "Hibernate" >}}.
 
 #### Desarrollo
 
@@ -81,6 +85,8 @@ Mapear la clase `Juego` con anotaciones y con XML, y ver el SQL que genera Hiber
 ## Práctica 3.3 · Relaciones entre entidades
 
 {{< practica num="3.3" tipo="Guiada" duracion="3 h" nivel="2" ra="RA3: c, e" entorno="Hibernate ORM 7 · PostgreSQL 17" entrega="p3_3/ + diagrama de tablas" >}}
+
+{{< teoria "3.3" >}}
 
 #### Objetivo
 
@@ -110,9 +116,11 @@ Mapear las relaciones del modelo de la ludoteca y trabajar con objetos relaciona
 
 {{< practica num="3.4" tipo="Guiada" duracion="2 h" nivel="2" ra="RA3: d, e" entorno="Hibernate ORM 7 · H2" entrega="p3_4/ + tabla de estados" >}}
 
+{{< teoria "3.4" >}}
+
 #### Objetivo
 
-Comprobar cuándo Hibernate lanza cada sentencia según el estado del objeto.
+Comprobar cuándo {{< g "hibernate" "Hibernate" >}} lanza cada sentencia según el estado del objeto.
 
 #### Desarrollo
 
@@ -130,9 +138,11 @@ Escribe un programa que, con `show_sql` activado, haga en este orden: crear un j
 
 {{< practica num="3.5" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA3: f" entorno="Hibernate ORM 7 · PostgreSQL 17" entrega="p3_5/" >}}
 
+{{< teoria "3.5" >}}
+
 #### Objetivo
 
-Recuperar información con JPQL, consultas con nombre, Criteria y SQL nativo.
+Recuperar información con {{< g "jpql" "JPQL" >}}, consultas con nombre, Criteria y SQL nativo.
 
 #### Desarrollo
 
@@ -160,9 +170,11 @@ Recuperar información con JPQL, consultas con nombre, Criteria y SQL nativo.
 
 {{< practica num="3.6" tipo="Reto" duracion="2 h" nivel="3" ra="RA3: g" entorno="Hibernate ORM 7 · PostgreSQL 17" entrega="p3_6/ + explicación" >}}
 
+{{< teoria "3.6" >}}
+
 #### Objetivo
 
-Gestionar transacciones con JPA y resolver conflictos entre usuarios que modifican lo mismo.
+Gestionar {{< g "transaccion" "transacciones" >}} con {{< g "jpa" "JPA" >}} y resolver conflictos entre usuarios que modifican lo mismo.
 
 #### Desarrollo
 
@@ -171,7 +183,7 @@ Simula dos empleados de la ludoteca con dos `EntityManager`: los dos cargan el m
 1. Sin `@Version`: ¿qué cambio sobrevive?
 2. Con `@Version`: captura la `OptimisticLockException` y ofrece al usuario recargar y reintentar.
 3. Repite el reto de los préstamos concurrentes de la práctica 2.6 con JPA y `LockModeType.PESSIMISTIC_WRITE`.
-4. Explica cuándo usarías bloqueo optimista y cuándo pesimista en la ludoteca.
+4. Explica cuándo usarías {{< g "optimista" "bloqueo optimista" >}} y cuándo pesimista en la ludoteca.
 
 #### Lista de comprobación
 
@@ -185,9 +197,11 @@ Simula dos empleados de la ludoteca con dos `EntityManager`: los dos cargan el m
 
 {{< practica num="3.7" tipo="Autónoma" duracion="1 h" nivel="3" ra="RA3: e, f" entorno="Hibernate ORM 7 · estadísticas de Hibernate" entrega="p3_7/" >}}
 
+{{< teoria "3.7" >}}
+
 #### Objetivo
 
-Detectar y corregir un problema de rendimiento típico de los ORM.
+Detectar y corregir un problema de rendimiento típico de los {{< g "orm" "ORM" >}}.
 
 #### Desarrollo
 
@@ -204,4 +218,6 @@ Activa `hibernate.generate_statistics`. Carga 200 préstamos y muestra para cada
 
 {{< practica etiqueta="Proyecto" num="UD03" tipo="Proyecto" duracion="0,5 h" nivel="2" ra="RA3: b, c, e, f, g" entorno="Hibernate ORM 7 · PostgreSQL 17" entrega="ludoteca/ con etiqueta ud03" >}}
 
-Pasa la [Ludoteca Turia](/guia/proyecto-ludoteca/) de JDBC a JPA. Las entidades `Socio`, `Juego` y `Prestamo` se mapean con anotaciones, las búsquedas usan JPQL, el préstamo va en una transacción con bloqueo y los juegos tienen `@Version`. Añade pruebas JUnit con la unidad de persistencia de H2. Compara en el README cuántas líneas tenía la capa de datos con JDBC y cuántas tiene ahora.
+{{< teoria "3.P" >}}
+
+Pasa la [Ludoteca Turia](/guia/proyecto-ludoteca/) de {{< g "jdbc" "JDBC" >}} a {{< g "jpa" "JPA" >}}. Las {{< g "entidad" "entidades" >}} `Socio`, `Juego` y `Prestamo` se mapean con anotaciones, las búsquedas usan {{< g "jpql" "JPQL" >}}, el préstamo va en una {{< g "transaccion" "transacción" >}} con bloqueo y los juegos tienen `@Version`. Añade pruebas {{< g "junit" "JUnit" >}} con la unidad de persistencia de H2. Compara en el README cuántas líneas tenía la capa de datos con JDBC y cuántas tiene ahora.

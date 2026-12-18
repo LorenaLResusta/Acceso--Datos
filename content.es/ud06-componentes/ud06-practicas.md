@@ -24,9 +24,11 @@ bookToc: true
 
 {{< practica num="6.1" tipo="Guiada" duracion="2 h" nivel="1" ra="RA6: a, b" entorno="Java 21 · IDE" entrega="p6_1/ + README.md" >}}
 
+{{< teoria "6.1" >}}
+
 #### Objetivo
 
-Programar un JavaBean con eventos y razonar las ventajas de los componentes.
+Programar un {{< g "javabean" "JavaBean" >}} con eventos y razonar las ventajas de los componentes.
 
 #### Desarrollo
 
@@ -52,6 +54,8 @@ Programar un JavaBean con eventos y razonar las ventajas de los componentes.
 ## Práctica 6.2 · Componente de ficheros
 
 {{< practica num="6.2" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA6: c" entorno="Java 21 · Jackson" entrega="p6_2/" >}}
+
+{{< teoria "6.2" >}}
 
 #### Objetivo
 
@@ -80,15 +84,17 @@ Convertir el código de ficheros de la UD01 en un componente con interfaz.
 
 {{< practica num="6.3" tipo="Guiada" duracion="4 h" nivel="3" ra="RA6: d, e, f, g" entorno="JDBC · Hibernate · ObjectDB · MongoDB" entrega="p6_3/ (multimódulo Maven)" >}}
 
+{{< teoria "6.3" >}}
+
 #### Objetivo
 
-Programar componentes que gestionan los mismos datos con conectores, ORM, base de objetos y base documental.
+Programar componentes que gestionan los mismos datos con conectores, {{< g "orm" "ORM" >}}, base de objetos y base documental.
 
 #### Desarrollo
 
 {{% steps %}}
 
-1. Organiza un proyecto Maven multimódulo: `ludoteca-api` (interfaces y modelo), `ludoteca-ficheros`, `ludoteca-jdbc`, `ludoteca-jpa`, `ludoteca-objectdb`, `ludoteca-mongo` y `ludoteca-app`.
+1. Organiza un proyecto {{< g "maven" "Maven" >}} multimódulo: `ludoteca-api` (interfaces y modelo), `ludoteca-ficheros`, `ludoteca-jdbc`, `ludoteca-jpa`, `ludoteca-objectdb`, `ludoteca-mongo` y `ludoteca-app`.
 2. Reutiliza el código de cada unidad para implementar `JuegoRepositorio` en cada módulo.
 3. Escribe una factoría que elija la implementación según `almacen.properties`.
 4. Cambia la factoría por `ServiceLoader`: cada módulo declara su proveedor en `META-INF/services`.
@@ -109,6 +115,8 @@ Programar componentes que gestionan los mismos datos con conectores, ORM, base d
 
 {{< practica num="6.4" tipo="Guiada" duracion="2,5 h" nivel="3" ra="RA6: h" entorno="JUnit 5 · Testcontainers · Docker" entrega="p6_3/ con pruebas" >}}
 
+{{< teoria "6.4" >}}
+
 #### Objetivo
 
 Probar todas las implementaciones con la misma batería de pruebas.
@@ -118,7 +126,7 @@ Probar todas las implementaciones con la misma batería de pruebas.
 {{% steps %}}
 
 1. Escribe la clase abstracta `JuegoRepositorioContrato` con al menos ocho pruebas (alta, búsqueda por id, inexistente, para *n* jugadores, por categoría, modificación, borrado, título duplicado).
-2. Crea una subclase por implementación. Usa `@TempDir` para ficheros y ObjectDB, y Testcontainers para PostgreSQL y MongoDB.
+2. Crea una subclase por implementación. Usa `@TempDir` para ficheros y {{< g "objectdb" "ObjectDB" >}}, y {{< g "testcontainers" "Testcontainers" >}} para PostgreSQL y {{< g "mongodb" "MongoDB" >}}.
 3. Prueba `PrestamoServicioImpl` con Mockito, sin base de datos: la regla de los tres préstamos y el juego ya prestado.
 4. Mide la cobertura con JaCoCo y documenta qué no está cubierto.
 
@@ -137,13 +145,15 @@ Probar todas las implementaciones con la misma batería de pruebas.
 
 {{< practica num="6.5" tipo="Autónoma" duracion="2,5 h" nivel="2" ra="RA6: h, i" entorno="Maven · Javadoc" entrega="p6_5/ + otra aplicación que la usa" >}}
 
+{{< teoria "6.5" >}}
+
 #### Objetivo
 
 Documentar, versionar e integrar el componente en una aplicación distinta.
 
 #### Desarrollo
 
-Documenta con Javadoc la API completa y escribe un `README.md` de la biblioteca (instalación, configuración, ejemplo) y un `CHANGELOG.md`. Publica la versión `1.0.0` en tu repositorio local con `mvn install`. Crea **otra** aplicación (por ejemplo, un pequeño servidor HTTP con `com.sun.net.httpserver` que devuelve el catálogo en JSON) que use la biblioteca como dependencia. Después cambia la interfaz de forma incompatible, publica la `2.0.0` y comprueba qué le pasa a la aplicación.
+Documenta con {{< g "javadoc" "Javadoc" >}} la API completa y escribe un `README.md` de la biblioteca (instalación, configuración, ejemplo) y un `CHANGELOG.md`. Publica la versión `1.0.0` en tu repositorio local con `mvn install`. Crea **otra** aplicación (por ejemplo, un pequeño servidor HTTP con `com.sun.net.httpserver` que devuelve el catálogo en {{< g "json" "JSON" >}}) que use la biblioteca como dependencia. Después cambia la interfaz de forma incompatible, publica la `2.0.0` y comprueba qué le pasa a la aplicación.
 
 #### Lista de comprobación
 
@@ -157,4 +167,6 @@ Documenta con Javadoc la API completa y escribe un `README.md` de la biblioteca 
 
 {{< practica etiqueta="Proyecto" num="UD06" tipo="Proyecto" duracion="0,5 h" nivel="3" ra="RA6: c, d, e, f, g, h, i" entorno="Todo el curso" entrega="ludoteca/ con etiqueta ud06" >}}
 
-Cierra la [Ludoteca Turia](/guia/proyecto-ludoteca/): la aplicación de consola usa solo `LudotecaRepositorio` y `PrestamoServicio`, y el almacén se elige en `almacen.properties` entre ficheros, H2, PostgreSQL (JDBC o JPA), ObjectDB y MongoDB. Todas las implementaciones pasan el mismo contrato de pruebas. Añade una opción de menú para **migrar** todos los datos de un almacén a otro usando solo la interfaz. El README explica cómo cambiar de almacén y cómo añadir uno nuevo.
+{{< teoria "6.P" >}}
+
+Cierra la [Ludoteca Turia](/guia/proyecto-ludoteca/): la aplicación de consola usa solo `LudotecaRepositorio` y `PrestamoServicio`, y el almacén se elige en `almacen.properties` entre ficheros, H2, PostgreSQL ({{< g "jdbc" "JDBC" >}} o {{< g "jpa" "JPA" >}}), {{< g "objectdb" "ObjectDB" >}} y {{< g "mongodb" "MongoDB" >}}. Todas las implementaciones pasan el mismo contrato de pruebas. Añade una opción de menú para **migrar** todos los datos de un almacén a otro usando solo la interfaz. El README explica cómo cambiar de almacén y cómo añadir uno nuevo.

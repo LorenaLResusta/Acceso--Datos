@@ -1,0 +1,975 @@
+{
+ "teoria": {
+  "1.1": {
+   "t": "Rutas, ficheros y directorios",
+   "a": "1-rutas-ficheros-y-directorios",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "1"
+  },
+  "1.2": {
+   "t": "Flujos: bytes y caracteres",
+   "a": "2-flujos-bytes-y-caracteres",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "2"
+  },
+  "1.2/Ficheros de texto": {
+   "t": "Ficheros de texto",
+   "a": "ficheros-de-texto",
+   "p": "ud01-ficheros/ud01-teoria"
+  },
+  "1.2/Ficheros binarios": {
+   "t": "Ficheros binarios",
+   "a": "ficheros-binarios",
+   "p": "ud01-ficheros/ud01-teoria"
+  },
+  "1.3": {
+   "t": "Acceso secuencial y acceso aleatorio",
+   "a": "3-acceso-secuencial-y-acceso-aleatorio",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "3"
+  },
+  "1.4": {
+   "t": "Serialización de objetos",
+   "a": "4-serialización-de-objetos",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "4"
+  },
+  "1.5": {
+   "t": "CSV",
+   "a": "5-csv",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "5"
+  },
+  "1.6": {
+   "t": "XML",
+   "a": "6-xml",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "6"
+  },
+  "1.6/DOM": {
+   "t": "DOM",
+   "a": "dom",
+   "p": "ud01-ficheros/ud01-teoria"
+  },
+  "1.6/StAX": {
+   "t": "StAX",
+   "a": "stax",
+   "p": "ud01-ficheros/ud01-teoria"
+  },
+  "1.6/JAXB": {
+   "t": "JAXB",
+   "a": "jaxb",
+   "p": "ud01-ficheros/ud01-teoria"
+  },
+  "1.6/XPath y XSLT": {
+   "t": "XPath y XSLT",
+   "a": "xpath-y-xslt",
+   "p": "ud01-ficheros/ud01-teoria"
+  },
+  "1.7": {
+   "t": "JSON",
+   "a": "7-json",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "7"
+  },
+  "1.8": {
+   "t": "Excepciones y pruebas",
+   "a": "8-excepciones-y-pruebas",
+   "p": "ud01-ficheros/ud01-teoria",
+   "n": "8"
+  },
+  "2.1": {
+   "t": "Conectores: por qué y para qué",
+   "a": "1-conectores-por-qué-y-para-qué",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "1"
+  },
+  "2.2": {
+   "t": "Arquitectura de JDBC",
+   "a": "2-arquitectura-de-jdbc",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "2"
+  },
+  "2.3": {
+   "t": "Gestores embebidos y de servidor",
+   "a": "3-gestores-embebidos-y-de-servidor",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "3"
+  },
+  "2.4": {
+   "t": "Conectarse",
+   "a": "4-conectarse",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "4"
+  },
+  "2.5": {
+   "t": "Definir la estructura",
+   "a": "5-definir-la-estructura",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "5"
+  },
+  "2.6": {
+   "t": "Modificar datos: PreparedStatement",
+   "a": "6-modificar-datos-preparedstatement",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "6"
+  },
+  "2.7": {
+   "t": "Consultar: ResultSet",
+   "a": "7-consultar-resultset",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "7"
+  },
+  "2.8": {
+   "t": "Liberar los objetos",
+   "a": "8-liberar-los-objetos",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "8"
+  },
+  "2.9": {
+   "t": "Transacciones",
+   "a": "9-transacciones",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "9"
+  },
+  "2.10": {
+   "t": "Procedimientos almacenados",
+   "a": "10-procedimientos-almacenados",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "10"
+  },
+  "2.11": {
+   "t": "Pool de conexiones",
+   "a": "11-pool-de-conexiones",
+   "p": "ud02-conectores/ud02-teoria",
+   "n": "11"
+  },
+  "3.1": {
+   "t": "El desajuste objeto-relacional",
+   "a": "1-el-desajuste-objeto-relacional",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "1"
+  },
+  "3.2": {
+   "t": "JPA e Hibernate",
+   "a": "2-jpa-e-hibernate",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "2"
+  },
+  "3.3": {
+   "t": "Instalación y configuración",
+   "a": "3-instalación-y-configuración",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "3"
+  },
+  "3.4": {
+   "t": "Entidades y anotaciones",
+   "a": "4-entidades-y-anotaciones",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "4"
+  },
+  "3.4/Mapeo con ficheros XML": {
+   "t": "Mapeo con ficheros XML",
+   "a": "mapeo-con-ficheros-xml",
+   "p": "ud03-orm/ud03-teoria"
+  },
+  "3.5": {
+   "t": "Relaciones",
+   "a": "5-relaciones",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "5"
+  },
+  "3.6": {
+   "t": "Ciclo de vida y EntityManager",
+   "a": "6-ciclo-de-vida-y-entitymanager",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "6"
+  },
+  "3.7": {
+   "t": "Consultas",
+   "a": "7-consultas",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "7"
+  },
+  "3.8": {
+   "t": "Transacciones, carga perezosa y rendimiento",
+   "a": "8-transacciones-carga-perezosa-y-rendimiento",
+   "p": "ud03-orm/ud03-teoria",
+   "n": "8"
+  },
+  "4.1": {
+   "t": "Tres modelos",
+   "a": "1-tres-modelos",
+   "p": "ud04-bd-objetos/ud04-teoria",
+   "n": "1"
+  },
+  "4.1/Ventajas e inconvenientes de almacenar objetos": {
+   "t": "Ventajas e inconvenientes de almacenar objetos",
+   "a": "ventajas-e-inconvenientes-de-almacenar-objetos",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.2": {
+   "t": "PostgreSQL como base objeto-relacional",
+   "a": "2-postgresql-como-base-objeto-relacional",
+   "p": "ud04-bd-objetos/ud04-teoria",
+   "n": "2"
+  },
+  "4.2/Tipos compuestos": {
+   "t": "Tipos compuestos",
+   "a": "tipos-compuestos",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.2/Arrays": {
+   "t": "Arrays",
+   "a": "arrays",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.2/Herencia de tablas": {
+   "t": "Herencia de tablas",
+   "a": "herencia-de-tablas",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.2/Funciones sobre tipos": {
+   "t": "Funciones sobre tipos",
+   "a": "funciones-sobre-tipos",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.2/Acceso desde Java": {
+   "t": "Acceso desde Java",
+   "a": "acceso-desde-java",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.3": {
+   "t": "Bases de datos orientadas a objetos: ObjectDB",
+   "a": "3-bases-de-datos-orientadas-a-objetos-objectdb",
+   "p": "ud04-bd-objetos/ud04-teoria",
+   "n": "3"
+  },
+  "4.3/Conectar y cerrar": {
+   "t": "Conectar y cerrar",
+   "a": "conectar-y-cerrar",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.3/Objetos simples y estructurados": {
+   "t": "Objetos simples y estructurados",
+   "a": "objetos-simples-y-estructurados",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.3/Consultas, modificaciones y transacciones": {
+   "t": "Consultas, modificaciones y transacciones",
+   "a": "consultas-modificaciones-y-transacciones",
+   "p": "ud04-bd-objetos/ud04-teoria"
+  },
+  "4.4": {
+   "t": "¿Cuándo usar cada una?",
+   "a": "4-cuándo-usar-cada-una",
+   "p": "ud04-bd-objetos/ud04-teoria",
+   "n": "4"
+  },
+  "5.1": {
+   "t": "NoSQL y el modelo documental",
+   "a": "1-nosql-y-el-modelo-documental",
+   "p": "ud05-bd-documentales/ud05-teoria",
+   "n": "1"
+  },
+  "5.1/Ventajas e inconvenientes": {
+   "t": "Ventajas e inconvenientes",
+   "a": "ventajas-e-inconvenientes",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "5.2": {
+   "t": "Bases de datos nativas XML",
+   "a": "2-bases-de-datos-nativas-xml",
+   "p": "ud05-bd-documentales/ud05-teoria",
+   "n": "2"
+  },
+  "5.2/XQuery": {
+   "t": "XQuery",
+   "a": "xquery",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "5.2/Desde Java": {
+   "t": "Desde Java",
+   "a": "desde-java",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "5.3": {
+   "t": "MongoDB",
+   "a": "3-mongodb",
+   "p": "ud05-bd-documentales/ud05-teoria",
+   "n": "3"
+  },
+  "5.3/Instalar y configurar": {
+   "t": "Instalar y configurar",
+   "a": "instalar-y-configurar",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "5.3/Conectar desde Java": {
+   "t": "Conectar desde Java",
+   "a": "conectar-desde-java",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "5.3/CRUD": {
+   "t": "CRUD",
+   "a": "crud",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "5.3/Agregaciones": {
+   "t": "Agregaciones",
+   "a": "agregaciones",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "5.3/Índices, esquemas y transacciones": {
+   "t": "Índices, esquemas y transacciones",
+   "a": "índices-esquemas-y-transacciones",
+   "p": "ud05-bd-documentales/ud05-teoria"
+  },
+  "6.1": {
+   "t": "Programación orientada a componentes",
+   "a": "1-programación-orientada-a-componentes",
+   "p": "ud06-componentes/ud06-teoria",
+   "n": "1"
+  },
+  "6.1/Características de un componente": {
+   "t": "Características de un componente",
+   "a": "características-de-un-componente",
+   "p": "ud06-componentes/ud06-teoria"
+  },
+  "6.2": {
+   "t": "JavaBeans",
+   "a": "2-javabeans",
+   "p": "ud06-componentes/ud06-teoria",
+   "n": "2"
+  },
+  "6.3": {
+   "t": "DAO y repositorio",
+   "a": "3-dao-y-repositorio",
+   "p": "ud06-componentes/ud06-teoria",
+   "n": "3"
+  },
+  "6.4": {
+   "t": "Elegir la implementación sin recompilar",
+   "a": "4-elegir-la-implementación-sin-recompilar",
+   "p": "ud06-componentes/ud06-teoria",
+   "n": "4"
+  },
+  "6.5": {
+   "t": "Herramientas de desarrollo de componentes",
+   "a": "5-herramientas-de-desarrollo-de-componentes",
+   "p": "ud06-componentes/ud06-teoria",
+   "n": "5"
+  },
+  "6.6": {
+   "t": "Probar y documentar",
+   "a": "6-probar-y-documentar",
+   "p": "ud06-componentes/ud06-teoria",
+   "n": "6"
+  },
+  "6.7": {
+   "t": "Empaquetar e integrar",
+   "a": "7-empaquetar-e-integrar",
+   "p": "ud06-componentes/ud06-teoria",
+   "n": "7"
+  }
+ },
+ "practicas": {
+  "1.1": {
+   "t": "Explorador de carpetas",
+   "a": "práctica-11--explorador-de-carpetas",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.1"
+  },
+  "1.2": {
+   "t": "Texto contra binario",
+   "a": "práctica-12--texto-contra-binario",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.2"
+  },
+  "1.3": {
+   "t": "Fichero de socios con acceso directo",
+   "a": "práctica-13--fichero-de-socios-con-acceso-directo",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.3"
+  },
+  "1.4": {
+   "t": "Importar un CSV con errores",
+   "a": "práctica-14--importar-un-csv-con-errores",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.4"
+  },
+  "1.5": {
+   "t": "El catálogo en XML con DOM y StAX",
+   "a": "práctica-15--el-catálogo-en-xml-con-dom-y-stax",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.5"
+  },
+  "1.6": {
+   "t": "De objetos a XML con JAXB",
+   "a": "práctica-16--de-objetos-a-xml-con-jaxb",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.6"
+  },
+  "1.7": {
+   "t": "Cambiar de formato: XSLT y JSON",
+   "a": "práctica-17--cambiar-de-formato-xslt-y-json",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.7"
+  },
+  "1.8": {
+   "t": "Pruebas y documentación",
+   "a": "práctica-18--pruebas-y-documentación",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "1.8"
+  },
+  "1.P": {
+   "t": "La ludoteca en ficheros",
+   "a": "tarea-del-proyecto--la-ludoteca-en-ficheros",
+   "p": "ud01-ficheros/ud01-practicas",
+   "n": "Tarea del proyecto"
+  },
+  "2.1": {
+   "t": "Primer contacto con un gestor embebido",
+   "a": "práctica-21--primer-contacto-con-un-gestor-embebido",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "2.1"
+  },
+  "2.2": {
+   "t": "El mismo código con tres gestores",
+   "a": "práctica-22--el-mismo-código-con-tres-gestores",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "2.2"
+  },
+  "2.3": {
+   "t": "La estructura desde Java",
+   "a": "práctica-23--la-estructura-desde-java",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "2.3"
+  },
+  "2.4": {
+   "t": "Altas, bajas y cambios sin inyección",
+   "a": "práctica-24--altas-bajas-y-cambios-sin-inyección",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "2.4"
+  },
+  "2.5": {
+   "t": "Consultas e informes",
+   "a": "práctica-25--consultas-e-informes",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "2.5"
+  },
+  "2.6": {
+   "t": "Préstamos concurrentes",
+   "a": "práctica-26--préstamos-concurrentes",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "2.6"
+  },
+  "2.7": {
+   "t": "Procedimientos almacenados y pool",
+   "a": "práctica-27--procedimientos-almacenados-y-pool",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "2.7"
+  },
+  "2.P": {
+   "t": "La ludoteca con JDBC",
+   "a": "tarea-del-proyecto--la-ludoteca-con-jdbc",
+   "p": "ud02-conectores/ud02-practicas",
+   "n": "Tarea del proyecto"
+  },
+  "3.1": {
+   "t": "Instalar y configurar Hibernate",
+   "a": "práctica-31--instalar-y-configurar-hibernate",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "3.1"
+  },
+  "3.2": {
+   "t": "La primera entidad",
+   "a": "práctica-32--la-primera-entidad",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "3.2"
+  },
+  "3.3": {
+   "t": "Relaciones entre entidades",
+   "a": "práctica-33--relaciones-entre-entidades",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "3.3"
+  },
+  "3.4": {
+   "t": "El ciclo de vida, paso a paso",
+   "a": "práctica-34--el-ciclo-de-vida-paso-a-paso",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "3.4"
+  },
+  "3.5": {
+   "t": "Consultas JPQL y SQL nativo",
+   "a": "práctica-35--consultas-jpql-y-sql-nativo",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "3.5"
+  },
+  "3.6": {
+   "t": "Transacciones y bloqueo optimista",
+   "a": "práctica-36--transacciones-y-bloqueo-optimista",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "3.6"
+  },
+  "3.7": {
+   "t": "Caza del N+1",
+   "a": "práctica-37--caza-del-n1",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "3.7"
+  },
+  "3.P": {
+   "t": "La ludoteca con JPA",
+   "a": "tarea-del-proyecto--la-ludoteca-con-jpa",
+   "p": "ud03-orm/ud03-practicas",
+   "n": "Tarea del proyecto"
+  },
+  "4.1": {
+   "t": "Tipos compuestos y arrays en PostgreSQL",
+   "a": "práctica-41--tipos-compuestos-y-arrays-en-postgresql",
+   "p": "ud04-bd-objetos/ud04-practicas",
+   "n": "4.1"
+  },
+  "4.2": {
+   "t": "Herencia y funciones",
+   "a": "práctica-42--herencia-y-funciones",
+   "p": "ud04-bd-objetos/ud04-practicas",
+   "n": "4.2"
+  },
+  "4.3": {
+   "t": "La ludoteca en ObjectDB",
+   "a": "práctica-43--la-ludoteca-en-objectdb",
+   "p": "ud04-bd-objetos/ud04-practicas",
+   "n": "4.3"
+  },
+  "4.4": {
+   "t": "Consultar, modificar y deshacer",
+   "a": "práctica-44--consultar-modificar-y-deshacer",
+   "p": "ud04-bd-objetos/ud04-practicas",
+   "n": "4.4"
+  },
+  "4.P": {
+   "t": "Objetos en la ludoteca",
+   "a": "tarea-del-proyecto--objetos-en-la-ludoteca",
+   "p": "ud04-bd-objetos/ud04-practicas",
+   "n": "Tarea del proyecto"
+  },
+  "5.1": {
+   "t": "BaseX y XQuery",
+   "a": "práctica-51--basex-y-xquery",
+   "p": "ud05-bd-documentales/ud05-practicas",
+   "n": "5.1"
+  },
+  "5.2": {
+   "t": "El catálogo XML desde Java",
+   "a": "práctica-52--el-catálogo-xml-desde-java",
+   "p": "ud05-bd-documentales/ud05-practicas",
+   "n": "5.2"
+  },
+  "5.3": {
+   "t": "MongoDB en marcha",
+   "a": "práctica-53--mongodb-en-marcha",
+   "p": "ud05-bd-documentales/ud05-practicas",
+   "n": "5.3"
+  },
+  "5.4": {
+   "t": "CRUD con el driver de Java",
+   "a": "práctica-54--crud-con-el-driver-de-java",
+   "p": "ud05-bd-documentales/ud05-practicas",
+   "n": "5.4"
+  },
+  "5.5": {
+   "t": "Agregaciones e índices",
+   "a": "práctica-55--agregaciones-e-índices",
+   "p": "ud05-bd-documentales/ud05-practicas",
+   "n": "5.5"
+  },
+  "5.P": {
+   "t": "La ludoteca en MongoDB",
+   "a": "tarea-del-proyecto--la-ludoteca-en-mongodb",
+   "p": "ud05-bd-documentales/ud05-practicas",
+   "n": "Tarea del proyecto"
+  },
+  "6.1": {
+   "t": "Un JavaBean de verdad",
+   "a": "práctica-61--un-javabean-de-verdad",
+   "p": "ud06-componentes/ud06-practicas",
+   "n": "6.1"
+  },
+  "6.2": {
+   "t": "Componente de ficheros",
+   "a": "práctica-62--componente-de-ficheros",
+   "p": "ud06-componentes/ud06-practicas",
+   "n": "6.2"
+  },
+  "6.3": {
+   "t": "Un repositorio, cinco almacenes",
+   "a": "práctica-63--un-repositorio-cinco-almacenes",
+   "p": "ud06-componentes/ud06-practicas",
+   "n": "6.3"
+  },
+  "6.4": {
+   "t": "Pruebas de contrato con Testcontainers",
+   "a": "práctica-64--pruebas-de-contrato-con-testcontainers",
+   "p": "ud06-componentes/ud06-practicas",
+   "n": "6.4"
+  },
+  "6.5": {
+   "t": "De proyecto a biblioteca",
+   "a": "práctica-65--de-proyecto-a-biblioteca",
+   "p": "ud06-componentes/ud06-practicas",
+   "n": "6.5"
+  },
+  "6.P": {
+   "t": "La ludoteca enchufable",
+   "a": "tarea-final-del-proyecto--la-ludoteca-enchufable",
+   "p": "ud06-componentes/ud06-practicas",
+   "n": "Tarea del proyecto"
+  }
+ },
+ "pra2teo": {
+  "1.1": [
+   "1.1"
+  ],
+  "1.2": [
+   "1.2"
+  ],
+  "1.3": [
+   "1.3",
+   "1.2"
+  ],
+  "1.4": [
+   "1.5",
+   "1.8"
+  ],
+  "1.5": [
+   "1.6/DOM",
+   "1.6/StAX"
+  ],
+  "1.6": [
+   "1.6/JAXB",
+   "1.4"
+  ],
+  "1.7": [
+   "1.6/XPath y XSLT",
+   "1.7"
+  ],
+  "1.8": [
+   "1.8"
+  ],
+  "1.P": [
+   "1.1",
+   "1.2",
+   "1.4",
+   "1.6",
+   "1.7"
+  ],
+  "2.1": [
+   "2.3",
+   "2.4"
+  ],
+  "2.2": [
+   "2.2",
+   "2.3",
+   "2.4"
+  ],
+  "2.3": [
+   "2.5"
+  ],
+  "2.4": [
+   "2.6",
+   "2.8"
+  ],
+  "2.5": [
+   "2.7"
+  ],
+  "2.6": [
+   "2.9"
+  ],
+  "2.7": [
+   "2.10",
+   "2.11"
+  ],
+  "2.P": [
+   "2.4",
+   "2.6",
+   "2.7",
+   "2.9"
+  ],
+  "3.1": [
+   "3.2",
+   "3.3"
+  ],
+  "3.2": [
+   "3.4"
+  ],
+  "3.3": [
+   "3.5"
+  ],
+  "3.4": [
+   "3.6"
+  ],
+  "3.5": [
+   "3.7"
+  ],
+  "3.6": [
+   "3.8"
+  ],
+  "3.7": [
+   "3.8",
+   "3.5"
+  ],
+  "3.P": [
+   "3.3",
+   "3.4",
+   "3.5",
+   "3.7"
+  ],
+  "4.1": [
+   "4.2/Tipos compuestos",
+   "4.2/Arrays"
+  ],
+  "4.2": [
+   "4.2/Herencia de tablas",
+   "4.2/Funciones sobre tipos"
+  ],
+  "4.3": [
+   "4.3/Conectar y cerrar",
+   "4.3/Objetos simples y estructurados"
+  ],
+  "4.4": [
+   "4.3/Consultas, modificaciones y transacciones"
+  ],
+  "4.P": [
+   "4.1",
+   "4.4"
+  ],
+  "5.1": [
+   "5.2/XQuery"
+  ],
+  "5.2": [
+   "5.2/Desde Java"
+  ],
+  "5.3": [
+   "5.3/Instalar y configurar"
+  ],
+  "5.4": [
+   "5.3/Conectar desde Java",
+   "5.3/CRUD"
+  ],
+  "5.5": [
+   "5.3/Agregaciones",
+   "5.3/Índices, esquemas y transacciones"
+  ],
+  "5.P": [
+   "5.1",
+   "5.3/CRUD"
+  ],
+  "6.1": [
+   "6.2",
+   "6.1"
+  ],
+  "6.2": [
+   "6.3"
+  ],
+  "6.3": [
+   "6.3",
+   "6.4"
+  ],
+  "6.4": [
+   "6.6"
+  ],
+  "6.5": [
+   "6.7",
+   "6.5"
+  ],
+  "6.P": [
+   "6.3",
+   "6.4",
+   "6.7"
+  ]
+ },
+ "teo2pra": {
+  "1.1": [
+   "1.1",
+   "1.P"
+  ],
+  "1.2": [
+   "1.2",
+   "1.3",
+   "1.P"
+  ],
+  "1.3": [
+   "1.3"
+  ],
+  "1.5": [
+   "1.4"
+  ],
+  "1.8": [
+   "1.4",
+   "1.8"
+  ],
+  "1.6/DOM": [
+   "1.5"
+  ],
+  "1.6/StAX": [
+   "1.5"
+  ],
+  "1.6/JAXB": [
+   "1.6"
+  ],
+  "1.4": [
+   "1.6",
+   "1.P"
+  ],
+  "1.6/XPath y XSLT": [
+   "1.7"
+  ],
+  "1.7": [
+   "1.7",
+   "1.P"
+  ],
+  "1.6": [
+   "1.P"
+  ],
+  "2.3": [
+   "2.1",
+   "2.2"
+  ],
+  "2.4": [
+   "2.1",
+   "2.2",
+   "2.P"
+  ],
+  "2.2": [
+   "2.2"
+  ],
+  "2.5": [
+   "2.3"
+  ],
+  "2.6": [
+   "2.4",
+   "2.P"
+  ],
+  "2.8": [
+   "2.4"
+  ],
+  "2.7": [
+   "2.5",
+   "2.P"
+  ],
+  "2.9": [
+   "2.6",
+   "2.P"
+  ],
+  "2.10": [
+   "2.7"
+  ],
+  "2.11": [
+   "2.7"
+  ],
+  "3.2": [
+   "3.1"
+  ],
+  "3.3": [
+   "3.1",
+   "3.P"
+  ],
+  "3.4": [
+   "3.2",
+   "3.P"
+  ],
+  "3.5": [
+   "3.3",
+   "3.7",
+   "3.P"
+  ],
+  "3.6": [
+   "3.4"
+  ],
+  "3.7": [
+   "3.5",
+   "3.P"
+  ],
+  "3.8": [
+   "3.6",
+   "3.7"
+  ],
+  "4.2/Tipos compuestos": [
+   "4.1"
+  ],
+  "4.2/Arrays": [
+   "4.1"
+  ],
+  "4.2/Herencia de tablas": [
+   "4.2"
+  ],
+  "4.2/Funciones sobre tipos": [
+   "4.2"
+  ],
+  "4.3/Conectar y cerrar": [
+   "4.3"
+  ],
+  "4.3/Objetos simples y estructurados": [
+   "4.3"
+  ],
+  "4.3/Consultas, modificaciones y transacciones": [
+   "4.4"
+  ],
+  "4.1": [
+   "4.P"
+  ],
+  "4.4": [
+   "4.P"
+  ],
+  "5.2/XQuery": [
+   "5.1"
+  ],
+  "5.2/Desde Java": [
+   "5.2"
+  ],
+  "5.3/Instalar y configurar": [
+   "5.3"
+  ],
+  "5.3/Conectar desde Java": [
+   "5.4"
+  ],
+  "5.3/CRUD": [
+   "5.4",
+   "5.P"
+  ],
+  "5.3/Agregaciones": [
+   "5.5"
+  ],
+  "5.3/Índices, esquemas y transacciones": [
+   "5.5"
+  ],
+  "5.1": [
+   "5.P"
+  ],
+  "6.2": [
+   "6.1"
+  ],
+  "6.1": [
+   "6.1"
+  ],
+  "6.3": [
+   "6.2",
+   "6.3",
+   "6.P"
+  ],
+  "6.4": [
+   "6.3",
+   "6.P"
+  ],
+  "6.6": [
+   "6.4"
+  ],
+  "6.7": [
+   "6.5",
+   "6.P"
+  ],
+  "6.5": [
+   "6.5"
+  ]
+ }
+}

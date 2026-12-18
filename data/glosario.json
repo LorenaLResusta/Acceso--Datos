@@ -1,0 +1,307 @@
+{
+ "nio2": {
+  "t": "NIO.2",
+  "d": "API moderna de ficheros de Java (paquete java.nio.file, desde Java 7) con Path y Files. Sustituye a la vieja java.io.File: más operaciones, mejores errores y soporte de atributos y enlaces.",
+  "s": "1.1"
+ },
+ "decorator": {
+  "t": "Patrón decorator",
+  "d": "Patrón de diseño en el que un objeto envuelve a otro del mismo tipo para añadirle funciones sin modificarlo. Un BufferedReader envuelve a un FileReader y le añade buffer.",
+  "s": "1.2"
+ },
+ "flujo": {
+  "t": "Flujo (stream)",
+  "d": "Secuencia de datos que se lee o escribe poco a poco: InputStream y OutputStream para bytes; Reader y Writer para caracteres.",
+  "s": "1.2"
+ },
+ "buffer": {
+  "t": "Buffer",
+  "d": "Zona de memoria intermedia que agrupa lecturas o escrituras para no ir al disco byte a byte. Reduce mucho el tiempo de entrada/salida.",
+  "s": "1.2"
+ },
+ "utf8": {
+  "t": "UTF-8",
+  "d": "Codificación de caracteres que traduce texto a bytes (la «ñ» ocupa 2 bytes). Si lees con una codificación distinta de la usada al escribir, salen caracteres rotos.",
+  "s": "1.2"
+ },
+ "aleatorio": {
+  "t": "Acceso aleatorio",
+  "d": "Saltar directamente a una posición del fichero (con RandomAccessFile o canales) sin leer lo anterior. Exige registros de tamaño fijo.",
+  "s": "1.3"
+ },
+ "serializacion": {
+  "t": "Serialización",
+  "d": "Convertir un objeto en bytes (o texto) para guardarlo o enviarlo. La operación contraria es deserializar.",
+  "s": "1.4"
+ },
+ "csv": {
+  "t": "CSV",
+  "d": "Fichero de texto donde cada línea es un registro y los campos van separados por un delimitador (coma o punto y coma).",
+  "s": "1.5"
+ },
+ "dom": {
+  "t": "DOM",
+  "d": "Lee todo el XML y construye en memoria un árbol de nodos que puedes recorrer y modificar. Cómodo, pero gasta memoria con ficheros grandes.",
+  "s": "1.6"
+ },
+ "sax": {
+  "t": "SAX",
+  "d": "Lee el XML de principio a fin lanzando eventos (inicio de elemento, texto…) a tu código. Casi no usa memoria, pero no puedes volver atrás.",
+  "s": "1.6"
+ },
+ "stax": {
+  "t": "StAX",
+  "d": "Lector de XML «de tirar»: tu código pide el siguiente evento cuando quiere. Poca memoria y más control que SAX.",
+  "s": "1.6"
+ },
+ "jaxb": {
+  "t": "JAXB",
+  "d": "Convierte objetos Java en XML y al revés mediante anotaciones (@XmlRootElement…), sin recorrer nodos a mano.",
+  "s": "1.6"
+ },
+ "xpath": {
+  "t": "XPath",
+  "d": "Lenguaje para localizar nodos de un XML con una ruta, como //juego[@id='3']/titulo.",
+  "s": "1.6"
+ },
+ "xslt": {
+  "t": "XSLT",
+  "d": "Lenguaje que transforma un XML en otro documento (otro XML, HTML o texto) mediante plantillas de reglas.",
+  "s": "1.6"
+ },
+ "xsd": {
+  "t": "XSD",
+  "d": "Esquema que define qué estructura y qué tipos debe tener un XML para considerarse válido.",
+  "s": "1.6"
+ },
+ "json": {
+  "t": "JSON",
+  "d": "Formato de texto ligero para intercambiar datos: objetos {…}, listas […], cadenas, números y booleanos.",
+  "s": "1.7"
+ },
+ "jackson": {
+  "t": "Jackson",
+  "d": "Biblioteca Java que convierte objetos a JSON y JSON a objetos con su ObjectMapper.",
+  "s": "1.7"
+ },
+ "trywith": {
+  "t": "try-with-resources",
+  "d": "Forma de try que cierra automáticamente los recursos abiertos entre paréntesis al salir del bloque, haya o no excepción.",
+  "s": "1.8"
+ },
+ "jdbc": {
+  "t": "JDBC",
+  "d": "API estándar de Java para hablar con bases de datos relacionales con SQL. Cada gestor aporta su driver.",
+  "s": "2.2"
+ },
+ "driver": {
+  "t": "Driver JDBC",
+  "d": "Biblioteca (un .jar) que traduce las llamadas JDBC al protocolo de un gestor concreto: PostgreSQL, MariaDB, H2…",
+  "s": "2.2"
+ },
+ "embebido": {
+  "t": "Gestor embebido",
+  "d": "Base de datos que funciona dentro de tu propio programa (H2, SQLite), sin servidor aparte.",
+  "s": "2.3"
+ },
+ "preparedstatement": {
+  "t": "PreparedStatement",
+  "d": "Sentencia SQL con parámetros (?) que se compila una vez y se rellena con valores. Evita la inyección SQL y es más rápida si se repite.",
+  "s": "2.6"
+ },
+ "inyeccion": {
+  "t": "Inyección SQL",
+  "d": "Ataque que mete SQL dentro de un dato cuando el programa construye la consulta concatenando texto. Se evita con parámetros.",
+  "s": "2.6"
+ },
+ "resultset": {
+  "t": "ResultSet",
+  "d": "Resultado de una consulta: una tabla de filas que se recorre con next() y se lee columna a columna.",
+  "s": "2.7"
+ },
+ "transaccion": {
+  "t": "Transacción",
+  "d": "Grupo de operaciones que se ejecuta como una sola: o se confirma todo (commit) o se deshace todo (rollback).",
+  "s": "2.9"
+ },
+ "acid": {
+  "t": "ACID",
+  "d": "Propiedades de una transacción fiable: Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.",
+  "s": "2.9"
+ },
+ "almacenado": {
+  "t": "Procedimiento almacenado",
+  "d": "Código que se guarda y se ejecuta dentro del gestor; se llama por su nombre con CALL o CallableStatement.",
+  "s": "2.10"
+ },
+ "pool": {
+  "t": "Pool de conexiones",
+  "d": "Conjunto de conexiones ya abiertas que se prestan y se devuelven, porque abrir una nueva cada vez es lento.",
+  "s": "2.11"
+ },
+ "hikari": {
+  "t": "HikariCP",
+  "d": "Pool de conexiones muy rápido y ligero, el que usan por defecto Spring Boot y muchas aplicaciones Java.",
+  "s": "2.11"
+ },
+ "datasource": {
+  "t": "DataSource",
+  "d": "Objeto que entrega conexiones y esconde cómo se configuran (URL, usuario, pool). Es lo que usa una aplicación seria en lugar de DriverManager.",
+  "s": "2.11"
+ },
+ "orm": {
+  "t": "ORM",
+  "d": "Mapeo objeto-relacional: técnica que hace corresponder clases con tablas y objetos con filas para no escribir SQL a mano.",
+  "s": "3.1"
+ },
+ "jpa": {
+  "t": "JPA",
+  "d": "Especificación de Java para persistir objetos: define las anotaciones y la API EntityManager. Hibernate es su implementación más usada.",
+  "s": "3.2"
+ },
+ "hibernate": {
+  "t": "Hibernate",
+  "d": "Implementación de JPA: genera el SQL, gestiona la caché y mapea las entidades.",
+  "s": "3.2"
+ },
+ "entidad": {
+  "t": "Entidad",
+  "d": "Clase marcada con @Entity cuyos objetos se guardan como filas de una tabla.",
+  "s": "3.4"
+ },
+ "entitymanager": {
+  "t": "EntityManager",
+  "d": "Objeto de JPA con el que guardas, buscas, modificas y borras entidades. Gestiona el contexto de persistencia.",
+  "s": "3.6"
+ },
+ "contexto": {
+  "t": "Contexto de persistencia",
+  "d": "Conjunto de entidades que vigila el EntityManager: si cambias una entidad gestionada, el cambio se guarda al confirmar la transacción.",
+  "s": "3.6"
+ },
+ "jpql": {
+  "t": "JPQL",
+  "d": "Lenguaje de consultas de JPA, parecido a SQL pero sobre entidades y atributos en lugar de tablas y columnas.",
+  "s": "3.7"
+ },
+ "lazy": {
+  "t": "Carga perezosa",
+  "d": "Los datos relacionados no se leen hasta que se usan por primera vez. Ahorra consultas, pero falla si la sesión ya se ha cerrado.",
+  "s": "3.8"
+ },
+ "n1": {
+  "t": "Problema N+1",
+  "d": "Una consulta trae N entidades y luego se lanza otra por cada una para leer su relación: N+1 consultas en vez de 1. Se corrige con JOIN FETCH.",
+  "s": "3.8"
+ },
+ "optimista": {
+  "t": "Bloqueo optimista",
+  "d": "Evita pisar cambios ajenos con una columna de versión: si al guardar la versión ha cambiado, la operación falla en lugar de sobrescribir.",
+  "s": "3.8"
+ },
+ "objrel": {
+  "t": "Base de datos objeto-relacional",
+  "d": "Base relacional ampliada con ideas de objetos: tipos compuestos, arrays y herencia de tablas (PostgreSQL).",
+  "s": "4.2"
+ },
+ "compuesto": {
+  "t": "Tipo compuesto",
+  "d": "Tipo definido por el usuario con varios campos (CREATE TYPE) que puede usarse como columna.",
+  "s": "4.2"
+ },
+ "objectdb": {
+  "t": "ObjectDB",
+  "d": "Base de datos orientada a objetos para Java: guarda los objetos tal cual y se maneja con JPA y JPQL.",
+  "s": "4.3"
+ },
+ "nosql": {
+  "t": "NoSQL",
+  "d": "Bases de datos que no usan tablas relacionales: documentos, clave-valor, columnas o grafos.",
+  "s": "5.1"
+ },
+ "xquery": {
+  "t": "XQuery",
+  "d": "Lenguaje de consulta para bases de datos XML. Se escribe con expresiones FLWOR: for, let, where, order by, return.",
+  "s": "5.2"
+ },
+ "basex": {
+  "t": "BaseX",
+  "d": "Base de datos nativa XML con servidor y cliente gráfico.",
+  "s": "5.2"
+ },
+ "mongodb": {
+  "t": "MongoDB",
+  "d": "Base de datos documental muy usada: guarda documentos BSON dentro de colecciones.",
+  "s": "5.3"
+ },
+ "bson": {
+  "t": "BSON",
+  "d": "Formato binario de MongoDB: un JSON con más tipos (fecha, ObjectId, decimales).",
+  "s": "5.3"
+ },
+ "agregacion": {
+  "t": "Pipeline de agregación",
+  "d": "Secuencia de etapas ($match, $group, $sort…) por las que pasan los documentos para filtrarlos, agruparlos y calcular resultados.",
+  "s": "5.3"
+ },
+ "javabean": {
+  "t": "JavaBean",
+  "d": "Clase con constructor sin argumentos, atributos privados y getters y setters, que puede reutilizarse como componente.",
+  "s": "6.2"
+ },
+ "pojo": {
+  "t": "POJO",
+  "d": "«Plain Old Java Object»: clase Java sencilla que no depende de ningún framework.",
+  "s": "6.2"
+ },
+ "dao": {
+  "t": "DAO",
+  "d": "Patrón que esconde cómo se guardan los datos detrás de una interfaz (insertar, buscar, borrar). El resto del programa no sabe si hay SQL, ficheros o MongoDB.",
+  "s": "6.3"
+ },
+ "dto": {
+  "t": "DTO",
+  "d": "Objeto que solo transporta datos entre capas, sin lógica de negocio.",
+  "s": "6.3"
+ },
+ "repositorio": {
+  "t": "Patrón repositorio",
+  "d": "Como el DAO, pero pensado como una colección de objetos de negocio a la que se añade, se busca y se quita.",
+  "s": "6.3"
+ },
+ "di": {
+  "t": "Inyección de dependencias",
+  "d": "Pasar a una clase las piezas que necesita (por constructor) en lugar de que las cree ella. Así se puede cambiar la implementación sin recompilar.",
+  "s": "6.4"
+ },
+ "serviceloader": {
+  "t": "ServiceLoader",
+  "d": "Mecanismo estándar de Java para descubrir las implementaciones de una interfaz que hay en el classpath, sin usar new.",
+  "s": "6.4"
+ },
+ "junit": {
+  "t": "JUnit",
+  "d": "Biblioteca de pruebas unitarias de Java: marcas un método con @Test y comprueba resultados con aserciones.",
+  "s": "6.6"
+ },
+ "testcontainers": {
+  "t": "Testcontainers",
+  "d": "Biblioteca que arranca contenedores Docker desde las pruebas (PostgreSQL, MongoDB…) y los destruye al terminar.",
+  "s": "6.6"
+ },
+ "javadoc": {
+  "t": "Javadoc",
+  "d": "Herramienta que genera la documentación HTML a partir de los comentarios /** … */ del código.",
+  "s": "6.6"
+ },
+ "maven": {
+  "t": "Maven",
+  "d": "Herramienta que compila el proyecto, descarga sus dependencias y lo empaqueta según lo que dice el pom.xml.",
+  "s": "6.7"
+ },
+ "jar": {
+  "t": "JAR",
+  "d": "Fichero ZIP con clases Java compiladas: así se distribuye una biblioteca.",
+  "s": "6.7"
+ }
+}
