@@ -13,5 +13,6 @@ weight: 40
 |---|---|
 | [Teoría](/ud04-bd-objetos/ud04-teoria/) | Modelos de bases de datos de objetos, SQL:1999, tipos compuestos, arrays, herencia y funciones en PostgreSQL, acceso desde JDBC, bases OO, ObjectDB, consultas y transacciones (5 h) |
 | [Prácticas](/ud04-bd-objetos/ud04-practicas/) | Tipos y arrays en PostgreSQL, herencia de tablas, objetos en ObjectDB, consultas y transacciones, y tarea del proyecto (9 h) |
+| [Juego](/ud04-bd-objetos/ud04-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 14 horas (5 h de teoría y 9 h de prácticas).

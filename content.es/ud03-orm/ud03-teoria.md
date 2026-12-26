@@ -286,6 +286,9 @@ List<Juego> r = em.createNativeQuery(
     .getResultList();
 ```
 
+> [!TIP]
+> **Activa el registro de SQL mientras aprendes.** Ver las consultas que lanza Hibernate es la mejor forma de descubrir que hace cincuenta donde esperabas una.
+
 {{< practicas "3.7" >}}
 
 ## 8. Transacciones, carga perezosa y rendimiento
@@ -331,3 +334,6 @@ Toda modificación va dentro de una **transacción**. En aplicaciones Java SE (c
   answer: 2
   explain: "drop-and-create borra todas las tablas y sus datos en cada arranque."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-orm/ud03-juego/): quiz, parejas y caza de errores.

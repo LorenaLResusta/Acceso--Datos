@@ -65,6 +65,9 @@ try (Stream<Path> todo = Files.walk(datos)) {              // recursivo
 
 Los **atributos** (tamaño, fechas, permisos, propietario) se leen con `Files.readAttributes(ruta, BasicFileAttributes.class)` o, en Linux, con `PosixFileAttributes`.
 
+> [!TIP]
+> **¿No encuentra el fichero?** Imprime `Path.of("datos.csv").toAbsolutePath()`. Verás desde qué carpeta busca tu programa. En el IDE suele ser la raíz del proyecto.
+
 {{< practicas "1.1" >}}
 
 ## 2. Flujos: bytes y caracteres
@@ -195,6 +198,9 @@ id;titulo;categorias
 ```
 
 Para ficheros sencillos basta con `split`. Para ficheros reales, usa una biblioteca como **Apache Commons CSV** u **OpenCSV**, que resuelven las comillas por ti.
+
+> [!WARNING]
+> **Error típico:** separar una línea de CSV con `split(";")`. Falla en cuanto un campo contiene un punto y coma entre comillas. Usa una biblioteca como Commons CSV.
 
 {{< practicas "1.5" >}}
 
@@ -394,3 +400,6 @@ Documenta las clases públicas con **{{< g "javadoc" "Javadoc" >}}** (`/** ... *
   answer: 1
   explain: "El Stream mantiene un descriptor abierto; try-with-resources lo cierra siempre."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-ficheros/ud01-juego/): quiz, parejas y caza de errores.

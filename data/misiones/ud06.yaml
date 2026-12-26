@@ -1,0 +1,52 @@
+quiz:
+- q: "¿Qué es un componente?"
+  o: ["Una pieza de software reutilizable con una interfaz clara", "Una pantalla", "Una tabla", "Un comentario del código"]
+  e: "Se usa sin saber cómo está hecho por dentro."
+  ref: "1-programación-orientada-a-componentes"
+- q: "¿Qué necesita una clase para ser un JavaBean?"
+  o: ["Constructor sin parámetros, atributos privados y métodos get y set", "Un `main`", "Heredar de `Bean`", "Que todos sus atributos sean públicos"]
+  e: "También se recomienda que sea serializable."
+  ref: "2-javabeans"
+- q: "¿Para qué sirve el patrón DAO?"
+  o: ["Separar el acceso a datos del resto de la aplicación", "Dibujar interfaces", "Cifrar contraseñas", "Compilar más rápido"]
+  e: "Si cambias de base de datos, solo tocas el DAO."
+  ref: "3-dao-y-repositorio"
+- q: "Tu servicio recibe `SocioRepositorio` en el constructor. ¿Qué ganas?"
+  o: ["Puedes darle otra implementación, por ejemplo una de prueba", "Que vaya más rápido", "No tener que compilar", "Ahorrar memoria"]
+  e: "Es la inyección de dependencias."
+  ref: "4-elegir-la-implementación-sin-recompilar"
+- q: "¿Qué fichero describe un proyecto Maven?"
+  o: ["`pom.xml`", "`web.xml`", "`build.json`", "`package.txt`"]
+  e: "Contiene nombre, versión, dependencias y plugins."
+  ref: "5-herramientas-de-desarrollo-de-componentes"
+- q: "¿Qué deja `mvn install`?"
+  o: ["El JAR en el repositorio local, listo para otros proyectos", "El programa en el escritorio", "El código en la web", "Una base de datos"]
+  e: "Así otra aplicación lo añade como dependencia."
+  ref: "7-empaquetar-e-integrar"
+- q: "¿Qué comentarios se convierten en documentación HTML?"
+  o: ["Los que empiezan por `/**`", "Los que empiezan por `//`", "Los que empiezan por `/*`", "Todos"]
+  e: "Los procesa la herramienta `javadoc`."
+  ref: "6-probar-y-documentar"
+parejas:
+- ["Interfaz", "Dice qué hace, no cómo"]
+- ["`PropertyChangeSupport`", "Avisa de que una propiedad ha cambiado"]
+- ["JUnit", "Pruebas automáticas"]
+- ["JAR", "Clases empaquetadas"]
+- ["Dependencia", "Biblioteca que necesita el proyecto"]
+- ["Versión 2.0.0", "Hay cambios incompatibles"]
+caza:
+  titulo: "Este repositorio tiene tres decisiones malas"
+  lineas:
+  - ["public interface SocioRepositorio {"]
+  - ["    Optional<Socio> busca(long id);"]
+  - ["    ResultSet listaTodos();", "Obliga a quien lo usa a conocer JDBC. Debe devolver List<Socio>."]
+  - ["    void guarda(Socio s);"]
+  - ["}"]
+  - ["public class SocioRepositorioJdbc implements SocioRepositorio {"]
+  - ["    public final DataSource ds;", "El origen de datos es un detalle interno: tiene que ser private."]
+  - ["    public SocioRepositorioJdbc(DataSource ds) { this.ds = ds; }"]
+  - ["    public Optional<Socio> busca(long id) { /* consulta con parámetros */ }"]
+  - ["}"]
+  - ["class Servicio {"]
+  - ["    private final SocioRepositorio repo = new SocioRepositorioJdbc(null);", "Queda atado a una implementación. Se recibe por el constructor."]
+  - ["}"]

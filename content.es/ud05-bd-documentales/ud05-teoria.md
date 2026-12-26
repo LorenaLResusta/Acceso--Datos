@@ -48,6 +48,9 @@ Una **base de datos documental** guarda **documentos**: unidades autocontenidas 
 
 La pregunta clave del diseño documental es **qué se incrusta y qué se referencia**. Se incrusta lo que se lee siempre junto y no crece sin límite (la dirección de un socio, las categorías de un juego, sus últimos préstamos); se referencia lo que es compartido o crece mucho (el socio de un préstamo, el histórico completo).
 
+> [!TIP]
+> **¿Incrustar o referenciar?** Si dos datos se leen siempre juntos y no crecen sin límite, incrústalos. Si uno cambia a menudo o lo comparten muchos, usa una referencia.
+
 {{< practicas "5.1" >}}
 
 ## 2. Bases de datos nativas XML
@@ -205,6 +208,9 @@ Las operaciones sobre **un documento** son atómicas. Desde la versión 4.0 hay 
 > [!NOTE]
 > PostgreSQL también guarda JSON con el tipo **`jsonb`**, indexable y consultable. Muchos proyectos usan una base relacional con algunas columnas `jsonb` en lugar de una documental. Saber las dos cosas te permite elegir.
 
+> [!WARNING]
+> **Error típico:** escribir mal el nombre de un campo o de una colección. MongoDB no avisa: devuelve cero resultados o crea una colección nueva. Usa constantes para los nombres.
+
 {{< practicas "5.3" >}}
 
 ## Autoevaluación
@@ -235,3 +241,6 @@ Las operaciones sobre **un documento** son atómicas. Desde la versión 4.0 hay 
   answer: 1
   explain: "Las transacciones multidocumento requieren replica set (o sharded cluster)."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-bd-documentales/ud05-juego/): quiz, parejas y caza de errores.

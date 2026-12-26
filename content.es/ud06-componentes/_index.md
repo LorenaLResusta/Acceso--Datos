@@ -13,5 +13,6 @@ Todo lo que has programado en el curso cabe detrás de una misma puerta. Un **co
 |---|---|
 | [Teoría](/ud06-componentes/ud06-teoria/) | Componentes y sus características, JavaBeans, patrones DAO y repositorio, interfaces e inyección de dependencias, ServiceLoader, Spring Data, empaquetado con Maven, pruebas con JUnit y Testcontainers, documentación e integración (6 h) |
 | [Prácticas](/ud06-componentes/ud06-practicas/) | Un JavaBean de verdad, componente de ficheros, un repositorio con cinco implementaciones, pruebas contra contenedores, biblioteca Maven y tarea final del proyecto (14 h) |
+| [Juego](/ud06-componentes/ud06-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 20 horas (6 h de teoría y 14 h de prácticas).

@@ -115,6 +115,9 @@ classDiagram
 
 Cada implementación es lo que has hecho en una unidad: `JuegoRepositorioFicheros` (UD01), `JuegoRepositorioJdbc` (UD02), `JuegoRepositorioJpa` (UD03), `JuegoRepositorioObjectDb` (UD04) y `JuegoRepositorioMongo` (UD05). Un detalle importante: las excepciones de cada tecnología (`IOException`, `SQLException`, `PersistenceException`, `MongoException`) **no deben salir** del componente. Se traducen a una excepción propia (`AlmacenException`), o el usuario del componente tendría que conocer el almacén.
 
+> [!TIP]
+> **La prueba del cambio de base de datos.** Si para pasar de PostgreSQL a MongoDB tendrías que tocar algo más que el repositorio, se te ha escapado un detalle de JDBC fuera de su sitio.
+
 {{< practicas "6.3" >}}
 
 ## 4. Elegir la implementación sin recompilar
@@ -248,3 +251,6 @@ Las versiones siguen **versionado semántico** (MAJOR.MINOR.PATCH): un cambio in
   answer: 1
   explain: "ServiceLoader carga los proveedores declarados en los JAR del classpath o en module-info."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-componentes/ud06-juego/): quiz, parejas y caza de errores.

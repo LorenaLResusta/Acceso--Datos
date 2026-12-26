@@ -13,5 +13,6 @@ Cuando los datos no tienen una estructura fija, o vienen ya como documentos XML 
 |---|---|
 | [Teoría](/ud05-bd-documentales/ud05-teoria/) | NoSQL y modelo documental, ventajas e inconvenientes, bases nativas XML, XQuery y BaseX, MongoDB: instalación, documentos BSON, colecciones, CRUD con el driver de Java, filtros, agregaciones, índices, esquemas y transacciones (6 h) |
 | [Prácticas](/ud05-bd-documentales/ud05-practicas/) | BaseX y XQuery, catálogo XML desde Java, MongoDB en Docker, CRUD con el driver, agregaciones e índices, y tarea del proyecto (12 h) |
+| [Juego](/ud05-bd-documentales/ud05-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 18 horas (6 h de teoría y 12 h de prácticas).

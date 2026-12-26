@@ -1,0 +1,50 @@
+quiz:
+- q: "¿Qué añade una base objeto-relacional a una relacional?"
+  o: ["Tipos propios, colecciones y herencia", "Elimina SQL", "Quita las tablas", "Solo guarda ficheros"]
+  e: "Sigue siendo relacional: tiene tablas y SQL."
+  ref: "1-tres-modelos"
+- q: "¿Cómo creas en PostgreSQL un tipo `direccion` con calle y ciudad?"
+  o: ["`CREATE TYPE direccion AS (calle text, ciudad text);`", "`CREATE CLASS direccion;`", "`CREATE TABLE direccion AS TYPE;`", "`NEW direccion();`"]
+  e: "Después una columna puede ser de tipo `direccion`."
+  ref: "2-postgresql-como-base-objeto-relacional"
+- q: "¿Cómo lees la ciudad de una columna `dir` de ese tipo?"
+  o: ["`(dir).ciudad`", "`dir->ciudad`", "`dir[ciudad]`", "`ciudad(dir)()`"]
+  e: "Los paréntesis evitan que PostgreSQL lo confunda con una tabla."
+  ref: "2-postgresql-como-base-objeto-relacional"
+- q: "Una columna es `text[]` con etiquetas. ¿Cómo buscas las filas que tienen «cartas»?"
+  o: ["`WHERE 'cartas' = ANY(etiquetas)`", "`WHERE etiquetas = 'cartas'`", "`WHERE etiquetas.cartas`", "`WHERE cartas IN etiquetas()`"]
+  e: "`ANY` compara con cada elemento del array."
+  ref: "2-postgresql-como-base-objeto-relacional"
+- q: "En ObjectDB, ¿qué necesitas para guardar un objeto?"
+  o: ["Una entidad y una transacción", "Un `CREATE TABLE`", "Un script de conversión", "Un fichero CSV"]
+  e: "No hay que traducir el objeto a tablas."
+  ref: "3-bases-de-datos-orientadas-a-objetos-objectdb"
+- q: "¿Qué ventaja tiene una base orientada a objetos?"
+  o: ["No hay que convertir entre objetos y tablas", "Hay más profesionales que la conocen", "Se consulta desde cualquier herramienta", "No necesita copias"]
+  e: "A cambio, hay menos herramientas y menos gente que las conoce."
+  ref: "1-tres-modelos"
+- q: "Proyecto nuevo con informes en SQL y algún dato compuesto. ¿Qué eliges?"
+  o: ["PostgreSQL con sus tipos", "Una base orientada a objetos pura", "Ficheros binarios", "Una hoja de cálculo"]
+  e: "Mantienes SQL y sus herramientas, y usas tipos propios solo donde ayudan."
+  ref: "4-cuándo-usar-cada-una"
+parejas:
+- ["Tipo compuesto", "Agrupa varios campos en una columna"]
+- ["`ROW(...)`", "Construye un valor compuesto"]
+- ["`INHERITS`", "Herencia entre tablas"]
+- ["`@Embeddable`", "Clase que se guarda dentro de otra"]
+- ["`.odb`", "Fichero de una base ObjectDB"]
+- ["`ONLY`", "Consulta la tabla padre sin las hijas"]
+caza:
+  titulo: "Este guion de PostgreSQL tiene tres fallos"
+  lineas:
+  - ["CREATE TYPE direccion AS (calle text, ciudad text, cp varchar(5));"]
+  - ["CREATE TABLE socio ("]
+  - ["  id        integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,"]
+  - ["  nombre    text NOT NULL,"]
+  - ["  dir       direccion,"]
+  - ["  telefonos text[]"]
+  - [");"]
+  - ["INSERT INTO socio (nombre, dir, telefonos)"]
+  - ["VALUES ('Aina', ROW('Mar 3', 'Gandia'), ARRAY['600111222']);", "El tipo tiene tres campos y falta el código postal."]
+  - ["SELECT nombre, dir.ciudad FROM socio;", "Sin paréntesis cree que dir es una tabla. Es (dir).ciudad."]
+  - ["SELECT nombre, telefonos[0] FROM socio;", "Los arrays empiezan en 1. La posición 0 devuelve NULL."]
