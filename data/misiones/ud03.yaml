@@ -1,0 +1,53 @@
+quiz:
+- q: "¿Qué es el desajuste objeto-relacional?"
+  o: ["Los objetos y las tablas organizan los datos de forma distinta", "Un error de compilación", "Que la base de datos vaya lenta", "Una versión antigua de Java"]
+  e: "Un objeto tiene herencia y referencias. Una tabla tiene filas y claves ajenas."
+  ref: "1-el-desajuste-objeto-relacional"
+- q: "¿Qué anotación marca la clave primaria?"
+  o: ["`@Id`", "`@Entity`", "`@Column`", "`@Key`"]
+  e: "Suele ir con `@GeneratedValue` si la genera la base de datos."
+  ref: "4-entidades-y-anotaciones"
+- q: "¿Qué dos cosas necesita una entidad JPA?"
+  o: ["`@Entity` y un constructor sin parámetros", "Un `main` y un `static`", "Heredar de `Table`", "Ser `final`"]
+  e: "Hibernate crea el objeto con ese constructor. No puede ser privado."
+  ref: "4-entidades-y-anotaciones"
+- q: "Un socio tiene muchos préstamos. ¿Qué anotación lleva la lista en `Socio`?"
+  o: ["`@OneToMany`", "`@ManyToOne`", "`@OneToOne`", "`@ManyToMany`"]
+  e: "En `Prestamo`, el socio lleva `@ManyToOne`."
+  ref: "5-relaciones"
+- q: "Guardas un objeto nuevo. ¿Qué método lo convierte en gestionado?"
+  o: ["`persist`", "`remove`", "`detach`", "`clear`"]
+  e: "El `INSERT` se envía, como muy tarde, al confirmar la transacción."
+  ref: "6-ciclo-de-vida-y-entitymanager"
+- q: "En JPQL, ¿sobre qué se consulta?"
+  o: ["Sobre clases y atributos", "Sobre tablas y columnas", "Sobre ficheros", "Sobre paquetes"]
+  e: "Se escribe `SELECT s FROM Socio s WHERE s.email = :email`."
+  ref: "7-consultas"
+- q: "Salta `LazyInitializationException`. ¿Qué ha pasado?"
+  o: ["Has leído una relación perezosa con el contexto ya cerrado", "Falta el driver", "La tabla está vacía", "La contraseña es incorrecta"]
+  e: "Carga lo que necesitas antes de cerrar, por ejemplo con `JOIN FETCH`."
+  ref: "8-transacciones-carga-perezosa-y-rendimiento"
+parejas:
+- ["`@Table`", "Nombre de la tabla"]
+- ["`@JoinColumn`", "Columna de la clave ajena"]
+- ["`cascade`", "Propaga una operación a los relacionados"]
+- ["`fetch = LAZY`", "Carga los datos al usarlos"]
+- ["`JOIN FETCH`", "Trae la relación en la misma consulta"]
+- ["`EntityManager`", "Gestiona las entidades"]
+caza:
+  titulo: "Esta entidad tiene tres fallos"
+  lineas:
+  - ["@Entity"]
+  - ["@Table(name = \"prestamo\")"]
+  - ["public class Prestamo {"]
+  - ["    @GeneratedValue(strategy = GenerationType.IDENTITY)"]
+  - ["    private Long id;", "Falta @Id: sin ella no hay clave primaria."]
+  - ["    @OneToMany"]
+  - ["    private Socio socio;", "Muchos préstamos son de un socio: es @ManyToOne. @OneToMany va sobre una colección."]
+  - ["    @Column(nullable = false)"]
+  - ["    private LocalDate salida;"]
+  - ["    public Prestamo(Socio socio, LocalDate salida) {", "Falta además un constructor sin parámetros, que Hibernate necesita."]
+  - ["        this.socio = socio;"]
+  - ["        this.salida = salida;"]
+  - ["    }"]
+  - ["}"]

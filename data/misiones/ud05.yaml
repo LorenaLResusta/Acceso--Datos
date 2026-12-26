@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué guarda una base de datos documental?"
+  o: ["Documentos con su propia estructura, como JSON o XML", "Solo ficheros PDF", "Tablas con columnas fijas", "Imágenes escaneadas"]
+  e: "Dos documentos de la misma colección pueden tener campos distintos."
+  ref: "1-nosql-y-el-modelo-documental"
+- q: "¿Qué inconveniente puede tener incrustar datos?"
+  o: ["Se repiten y hay que actualizarlos en varios sitios", "No se pueden leer", "Obliga a usar SQL", "Impide usar índices"]
+  e: "Es el precio de leerlo todo de una vez."
+  ref: "1-nosql-y-el-modelo-documental"
+- q: "En XQuery, ¿qué significa FLWOR?"
+  o: ["For, let, where, order by, return", "Find, list, write, open, read", "First, last, with, or, row", "File, link, web, object, root"]
+  e: "Es la estructura típica de una consulta."
+  ref: "2-bases-de-datos-nativas-xml"
+- q: "¿Qué hace `find(gt(\"edad\", 12))` en el driver de Java?"
+  o: ["Devuelve los documentos con edad mayor que 12", "Devuelve 12 documentos", "Cambia la edad a 12", "Borra los menores de 12"]
+  e: "`gt` viene de greater than. Sale de la clase `Filters`."
+  ref: "3-mongodb"
+- q: "Quieres cambiar solo el correo de un socio en MongoDB. ¿Qué usas?"
+  o: ["`updateOne` con `$set`", "`insertOne`", "`replaceOne` con solo el correo", "`drop`"]
+  e: "`replaceOne` sustituye el documento entero y perderías lo demás."
+  ref: "3-mongodb"
+- q: "¿Qué campo identifica cada documento de MongoDB?"
+  o: ["`_id`", "`rowid`", "`key`", "`pk`"]
+  e: "Si no lo das, se genera un `ObjectId`."
+  ref: "3-mongodb"
+- q: "Una búsqueda por correo recorre toda la colección. ¿Qué creas?"
+  o: ["Un índice sobre el correo", "Otra colección con los correos", "Una copia de la base", "Un campo `_id2`"]
+  e: "Con `unique` además evitas correos repetidos."
+  ref: "3-mongodb"
+parejas:
+- ["BaseX", "Base de datos nativa XML"]
+- ["MongoDB", "Documentos en BSON"]
+- ["Colección", "Grupo de documentos"]
+- ["`$group`", "Agrupa y calcula"]
+- ["`$push`", "Añade un elemento a un array"]
+- ["`$lookup`", "Une datos de otra colección"]
+caza:
+  titulo: "Código Java para MongoDB con tres fallos"
+  lineas:
+  - ["try (MongoClient cliente = MongoClients.create(System.getenv(\"MONGO_URL\"))) {"]
+  - ["    MongoDatabase db = cliente.getDatabase(\"ludoteca\");"]
+  - ["    MongoCollection<Document> socios = db.getCollection(\"socios\");"]
+  - ["    socios.insertOne(new Document(\"nombre\", \"Aina\").append(\"edad\", \"14\"));", "La edad se guarda como texto y no se podrá comparar con números. Es 14, sin comillas."]
+  - ["    Document d = socios.find(eq(\"nombre\", \"Aina\")).first();"]
+  - ["    System.out.println(d.getString(\"email\").toLowerCase());", "El documento no tiene email: getString devuelve null y salta un error."]
+  - ["    socios.updateOne(eq(\"nombre\", \"Aina\"), inc(\"edad\", 1));"]
+  - ["    socios.deleteMany(new Document());  // borra a Aina", "Un filtro vacío borra a todo el mundo. Es deleteOne(eq(\"nombre\", \"Aina\"))."]
+  - ["}"]

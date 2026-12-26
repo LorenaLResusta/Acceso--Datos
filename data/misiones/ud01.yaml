@@ -1,0 +1,51 @@
+quiz:
+- q: "¿Qué clase moderna de Java representa una ruta?"
+  o: ["`Path`", "`Scanner`", "`Random`", "`Thread`"]
+  e: "Se crea con `Path.of(...)` y se usa junto con `Files`."
+  ref: "1-rutas-ficheros-y-directorios"
+- q: "Lees un texto con acentos y salen símbolos raros. ¿Qué falta indicar?"
+  o: ["La codificación, por ejemplo `StandardCharsets.UTF_8`", "El tamaño del fichero", "El sistema operativo", "El número de líneas"]
+  e: "Se escribe y se lee con la misma codificación."
+  ref: "2-flujos-bytes-y-caracteres"
+- q: "Vas a copiar una imagen. ¿Qué tipo de flujo usas?"
+  o: ["De bytes", "De caracteres", "Cualquiera de los dos", "Ninguno"]
+  e: "Un flujo de caracteres interpreta los bytes como texto y estropea la imagen."
+  ref: "2-flujos-bytes-y-caracteres"
+- q: "¿Qué consigue un `BufferedReader`?"
+  o: ["Leer bloques grandes y acceder menos veces al disco", "Cifrar el contenido", "Leer solo números", "Borrar el fichero al acabar"]
+  e: "Leer de carácter en carácter directamente del disco es muy lento."
+  ref: "2-flujos-bytes-y-caracteres"
+- q: "¿Qué diferencia hay entre DOM y StAX?"
+  o: ["DOM carga el árbol entero y StAX lo recorre poco a poco", "DOM es para JSON y StAX para XML", "StAX modifica y DOM solo lee", "Ninguna"]
+  e: "DOM es cómodo para documentos pequeños que hay que modificar."
+  ref: "6-xml"
+- q: "¿Qué hace JAXB?"
+  o: ["Convierte entre objetos Java y XML con anotaciones", "Valida contraseñas", "Dibuja gráficos", "Comprime ficheros"]
+  e: "Con `marshal` escribe XML y con `unmarshal` lo lee."
+  ref: "6-xml"
+- q: "Abres un fichero con `try (var r = Files.newBufferedReader(p))`. ¿Quién lo cierra?"
+  o: ["Java, al salir del bloque, aunque haya un error", "Nadie: hay que llamar a `close()`", "El sistema operativo al apagar", "El recolector de basura, siempre a tiempo"]
+  e: "Es la forma recomendada de abrir cualquier recurso."
+  ref: "8-excepciones-y-pruebas"
+parejas:
+- ["`RandomAccessFile`", "Salta a una posición del fichero"]
+- ["`Files.walk`", "Recorre carpetas y subcarpetas"]
+- ["`ObjectOutputStream`", "Serializa objetos"]
+- ["Jackson", "Biblioteca para JSON"]
+- ["CSV", "Texto con campos separados"]
+- ["`IOException`", "Error de entrada o salida"]
+caza:
+  titulo: "Este método cuenta líneas y tiene tres fallos"
+  lineas:
+  - ["static long cuenta(String nombre) {"]
+  - ["    long total = 0;"]
+  - ["    Path p = Path.of(\"C:\\datos\\\" + nombre);", "Una ruta fija de Windows no funciona en otros equipos. Usa una ruta relativa y Path.of(\"datos\", nombre)."]
+  - ["    try {"]
+  - ["        BufferedReader r = Files.newBufferedReader(p);", "No se cierra nunca. Va dentro de los paréntesis del try."]
+  - ["        while (r.readLine() != null) {"]
+  - ["            total++;"]
+  - ["        }"]
+  - ["    } catch (IOException e) {"]
+  - ["    }", "Un catch vacío esconde el error y el método devuelve 0 como si nada."]
+  - ["    return total;"]
+  - ["}"]

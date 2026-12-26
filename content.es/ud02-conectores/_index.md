@@ -13,5 +13,6 @@ Una base de datos relacional guarda los datos mucho mejor que un fichero, pero t
 |---|---|
 | [Teoría](/ud02-conectores/ud02-teoria/) | Conectores y desajuste objeto-relacional, JDBC, drivers, embebidos y servidor, Connection, Statement, PreparedStatement, ResultSet, metadatos, transacciones, procedimientos y pool (8 h) |
 | [Prácticas](/ud02-conectores/ud02-practicas/) | Primer contacto con H2, mismo código con tres gestores, DDL desde Java, CRUD seguro, consultas e informes, transacciones, procedimientos y tarea del proyecto (16 h) |
+| [Juego](/ud02-conectores/ud02-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 24 horas (8 h de teoría y 16 h de prácticas).

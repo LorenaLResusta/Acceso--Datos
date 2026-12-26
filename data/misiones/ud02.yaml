@@ -1,0 +1,52 @@
+quiz:
+- q: "¿Qué es un driver JDBC?"
+  o: ["La biblioteca que sabe hablar con un gestor concreto", "El programa que instala Java", "Una tabla especial", "Un tipo de consulta"]
+  e: "Tu código usa `java.sql` y el driver lo traduce."
+  ref: "2-arquitectura-de-jdbc"
+- q: "¿Qué indica `jdbc:postgresql://localhost:5432/ludoteca`?"
+  o: ["Gestor, equipo, puerto y base de datos", "Usuario y contraseña", "Tabla y columna", "Versión de Java"]
+  e: "Es la URL de conexión."
+  ref: "4-conectarse"
+- q: "¿Qué método usas para un `SELECT`?"
+  o: ["`executeQuery()`", "`executeUpdate()`", "`commit()`", "`prepareCall()`"]
+  e: "Devuelve un `ResultSet`. `executeUpdate` es para modificar."
+  ref: "7-consultar-resultset"
+- q: "Acabas de obtener un `ResultSet` y llamas a `getString(1)`. Salta un error. ¿Qué falta?"
+  o: ["Llamar antes a `next()`", "Cerrar la conexión", "Hacer `commit()`", "Usar el índice 0"]
+  e: "El cursor empieza antes de la primera fila, y las columnas se cuentan desde 1."
+  ref: "7-consultar-resultset"
+- q: "Prestar un juego inserta el préstamo y cambia el estado del juego. ¿Cómo lo haces?"
+  o: ["En una transacción, con `setAutoCommit(false)`", "En dos conexiones distintas", "Con dos programas", "Con autocommit, sin más"]
+  e: "Si falla la segunda operación, `rollback()` deshace la primera."
+  ref: "9-transacciones"
+- q: "¿Con qué se llama a un procedimiento almacenado?"
+  o: ["`CallableStatement`", "`ResultSet`", "`DriverManager`", "`Scanner`"]
+  e: "Se prepara con `prepareCall(\"{call nombre(?)}\")`."
+  ref: "10-procedimientos-almacenados"
+- q: "¿Por qué se usa un pool de conexiones?"
+  o: ["Porque abrir una conexión es lento y así se reutilizan", "Para no usar contraseña", "Para tener una conexión por tabla", "Porque JDBC lo exige"]
+  e: "HikariCP es uno de los más usados."
+  ref: "11-pool-de-conexiones"
+parejas:
+- ["`Connection`", "Sesión con la base de datos"]
+- ["`PreparedStatement`", "Sentencia con parámetros"]
+- ["`ResultSet`", "Filas de una consulta"]
+- ["`wasNull()`", "Dice si la última columna leída era nula"]
+- ["`addBatch()`", "Acumula sentencias para enviarlas juntas"]
+- ["H2", "Gestor que puede ir dentro de la aplicación"]
+caza:
+  titulo: "Alta de un préstamo con tres fallos"
+  lineas:
+  - ["void presta(Connection con, int socio, int juego) throws SQLException {"]
+  - ["    con.setAutoCommit(false);"]
+  - ["    String sql = \"INSERT INTO prestamo (socio_id, juego_id) VALUES (?, ?)\";"]
+  - ["    try (PreparedStatement ps = con.prepareStatement(sql)) {"]
+  - ["        ps.setInt(0, socio);", "Los parámetros se numeran desde 1: setInt(1, socio) y setInt(2, juego)."]
+  - ["        ps.setInt(1, juego);"]
+  - ["        ps.executeQuery();", "Un INSERT se ejecuta con executeUpdate()."]
+  - ["        con.commit();"]
+  - ["    } catch (SQLException e) {"]
+  - ["        con.commit();", "Si algo falla hay que deshacer con rollback()."]
+  - ["        throw e;"]
+  - ["    }"]
+  - ["}"]

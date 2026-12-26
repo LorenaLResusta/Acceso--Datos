@@ -13,5 +13,6 @@ Con JDBC escribes el SQL y traduces filas a objetos a mano. Un ORM hace esa trad
 |---|---|
 | [Teoría](/ud03-orm/ud03-teoria/) | Desajuste objeto-relacional, JPA e Hibernate, configuración, entidades y anotaciones, mapeo XML, relaciones, ciclo de vida, EntityManager, JPQL, Criteria, SQL nativo, transacciones y el problema N+1 (7 h) |
 | [Prácticas](/ud03-orm/ud03-practicas/) | Instalar Hibernate, primera entidad, relaciones, operaciones con objetos persistentes, consultas, transacciones y bloqueo optimista, y tarea del proyecto (15 h) |
+| [Juego](/ud03-orm/ud03-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 22 horas (7 h de teoría y 15 h de prácticas).

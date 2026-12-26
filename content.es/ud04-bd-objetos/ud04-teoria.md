@@ -217,6 +217,9 @@ Las transacciones son {{< g "acid" "ACID" >}} y se controlan con `EntityTransact
 | Modelo de objetos muy complejo, navegado desde una única aplicación Java (CAD, simulación) | orientada a objetos |
 | Documentos de estructura variable, intercambio con la web | documental (UD05) |
 
+> [!TIP]
+> **Pregúntate quién más va a leer esos datos.** Si solo los usa tu programa, un tipo propio es cómodo. Si también los lee otra aplicación o un informe, la tabla de siempre evita problemas.
+
 {{< practicas "4.4" >}}
 
 ## Autoevaluación
@@ -243,3 +246,6 @@ Las transacciones son {{< g "acid" "ACID" >}} y se controlan con `EntityTransact
   answer: 1
   explain: "ObjectDB implementa JPA y JDO: las consultas son JPQL."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-bd-objetos/ud04-juego/): quiz, parejas y caza de errores.

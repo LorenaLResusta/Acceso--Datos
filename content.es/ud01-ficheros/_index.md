@@ -13,5 +13,6 @@ El fichero es el almacén más antiguo y todavía el más usado: configuraciones
 |---|---|
 | [Teoría](/ud01-ficheros/ud01-teoria/) | Rutas y directorios, flujos, texto y binario, acceso aleatorio, serialización, CSV, XML (DOM, SAX, StAX, JAXB, XPath, XSLT), JSON y excepciones (7 h) |
 | [Prácticas](/ud01-ficheros/ud01-practicas/) | Explorador de carpetas, registro binario de longitud fija, CSV, DOM, StAX, JAXB, XSLT, JSON, pruebas y tarea del proyecto (15 h) |
+| [Juego](/ud01-ficheros/ud01-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 22 horas (7 h de teoría y 15 h de prácticas).

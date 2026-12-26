@@ -98,6 +98,9 @@ try (Connection con = DriverManager.getConnection(url, user, pass)) {
 > [!WARNING]
 > No escribas usuario y contraseña en el código: acaban en Git. Léelos de **variables de entorno** o de un fichero de configuración que esté en `.gitignore`.
 
+> [!TIP]
+> **`No suitable driver` significa una de dos cosas:** falta la dependencia en el `pom.xml` o la URL está mal escrita. Mira primero la URL, letra a letra.
+
 {{< practicas "2.4" >}}
 
 ## 5. Definir la estructura
@@ -246,6 +249,9 @@ try {
 
 Con `setSavepoint` puedes deshacer solo una parte, y con `setTransactionIsolation` eliges el **nivel de aislamiento** (`READ_COMMITTED`, `REPEATABLE_READ`, `SERIALIZABLE`): cuanto más alto, menos anomalías entre transacciones concurrentes y más bloqueos.
 
+> [!WARNING]
+> **Error típico:** poner `commit()` al final y no poner `rollback()` en el `catch`. Con un pool, la conexión puede volver con la transacción a medias.
+
 {{< practicas "2.9" >}}
 
 ## 10. Procedimientos almacenados
@@ -317,3 +323,6 @@ try (Connection con = ds.getConnection()) { /* ... */ }   // préstamo y devoluc
   answer: 1
   explain: "El DataSource del pool envuelve la conexión real; close() la devuelve para reutilizarla."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-conectores/ud02-juego/): quiz, parejas y caza de errores.
