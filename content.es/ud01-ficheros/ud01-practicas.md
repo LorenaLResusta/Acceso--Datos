@@ -90,6 +90,8 @@ Comparar el tamaño y la velocidad de un mismo conjunto de datos guardado como t
 
 {{< teoria "1.3" >}}
 
+{{< ilustra id="ud01-p-registro" alt="Un registro de tamaño fijo dividido en campos: id, 4 bytes; nombre, 40 bytes; y activo, 1 byte. El registro siguiente empieza justo después." pie="Con campos de tamaño fijo se sabe dónde empieza cada registro. Las medidas son de ejemplo: calcula las tuyas." >}}
+
 #### Objetivo
 
 Construir un fichero de registros de longitud fija y consultarlo y modificarlo con `RandomAccessFile`.

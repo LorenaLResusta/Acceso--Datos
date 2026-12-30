@@ -99,6 +99,8 @@ SELECT titulo FROM juego;          -- incluye los juegos de cartas y de tablero
 SELECT titulo FROM ONLY juego;     -- solo los de la tabla padre
 ```
 
+{{< ilustra id="ud04-herencia" alt="La tabla juego es la padre y juego_cartas y juego_tablero heredan sus columnas. SELECT sobre juego devuelve las filas de las tres. SELECT con ONLY devuelve solo las de la tabla padre." pie="Sin ONLY salen también las filas de las hijas." >}}
+
 > [!WARNING]
 > La herencia de tablas de PostgreSQL **no hereda** claves primarias, únicas ni ajenas: un `id` puede repetirse entre la tabla padre y una hija. Por eso se usa poco para modelar; su uso principal fue el particionado, que hoy tiene una sintaxis propia (`PARTITION BY`).
 

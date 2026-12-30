@@ -29,6 +29,8 @@ Una **base de datos documental** guarda **documentos**: unidades autocontenidas 
 
 **NoSQL** («no solo SQL») agrupa los gestores que no siguen el modelo relacional. Surgieron en los años 2000 por las necesidades de las grandes webs: escalar repartiendo datos entre muchas máquinas, esquemas que cambian cada semana y volúmenes enormes.
 
+{{< ilustra id="documental" alt="El expediente de Ana en el modelo relacional está repartido en tres tablas: alumno, matrícula y módulo. En el documental, un solo documento contiene el alumno y, dentro, la lista de sus módulos." pie="Los mismos datos: repartidos en tablas o juntos en un documento." >}}
+
 | Familia | Modelo | Ejemplos | Uso típico |
 |---|---|---|---|
 | Clave-valor | un valor opaco por clave | Redis, Valkey, DynamoDB | cachés, sesiones |
@@ -170,6 +172,8 @@ juegos.updateMany(in("categorias", "infantil"), inc("edad", -1));
 juegos.deleteOne(eq("titulo", "Azul"));
 ```
 
+{{< ilustra id="embebido-referenciado" alt="Embebido: el documento del alumno contiene dentro sus direcciones; se lee todo de una vez. Referenciado: el documento del alumno guarda solo el identificador del módulo, que es otro documento compartido por muchos alumnos." pie="Embebido si se lee junto y es solo suyo; referenciado si lo comparten muchos." >}}
+
 Los métodos estáticos `eq`, `lte`, `in`, `set`, `inc`… vienen de las clases `Filters`, `Updates`, `Projections` y `Sorts`.
 
 **Con {{< g "pojo" "POJO" >}}.** En lugar de `Document` puedes trabajar con tus clases o `record` registrando un `CodecRegistry` con `PojoCodecProvider`: `db.getCollection("juegos", Juego.class)`.
@@ -187,6 +191,8 @@ List<Bson> pipeline = List.of(
 );
 juegos.aggregate(pipeline).forEach(d -> System.out.println(d.toJson()));
 ```
+
+{{< ilustra id="ud05-pipeline" alt="Tres etapas encadenadas. unwind saca un documento por cada préstamo, group los junta por título y los cuenta, y sort los ordena de más a menos." pie="Lo que sale de una etapa entra en la siguiente." >}}
 
 | Etapa | Equivale a |
 |---|---|

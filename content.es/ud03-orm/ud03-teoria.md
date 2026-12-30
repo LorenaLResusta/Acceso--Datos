@@ -36,6 +36,8 @@ Un **{{< g "orm" "ORM" >}}** (*Object-Relational Mapping*) es una herramienta qu
 | Navegación de un objeto a otro | Consultas que combinan tablas |
 | Tipos ricos (`LocalDate`, `enum`, objetos valor) | Tipos SQL |
 
+{{< ilustra id="ud03-desajuste" alt="A la izquierda, dos objetos: un Socio con una lista de Préstamos, unidos por una referencia. A la derecha, dos tablas: socio y prestamo, unidas por la clave ajena socio_id. El ORM traduce de un lado a otro." pie="El mismo dato en dos formas; el ORM hace de traductor." >}}
+
 Un ORM resuelve estas diferencias de forma declarativa. Ventajas: mucho menos código, independencia del gestor (cambiar de PostgreSQL a MariaDB es cambiar el dialecto), caché, {{< g "lazy" "carga perezosa" >}} y detección automática de cambios. Inconvenientes: una capa más que aprender, SQL generado que a veces no es el óptimo y problemas de rendimiento difíciles de ver si no sabes lo que pasa por debajo.
 
 ## 2. JPA e Hibernate
@@ -300,6 +302,8 @@ Toda modificación va dentro de una **transacción**. En aplicaciones Java SE (c
 **Carga perezosa (*lazy*).** Con `FetchType.LAZY` la colección o el objeto relacionado no se carga hasta que se usa. Ahorra consultas, pero si cierras el `EntityManager` antes de usarlo obtienes `LazyInitializationException`.
 
 **El {{< g "n1" "problema N+1" >}}.** Listas 100 préstamos y, para cada uno, muestras el nombre del socio: Hibernate hace 1 consulta para los préstamos y 100 más para los socios. Se resuelve con `JOIN FETCH` en la consulta o con un *entity graph*. Activa `hibernate.show_sql` mientras desarrollas y cuenta las consultas.
+
+{{< ilustra id="ud03-n1" alt="Problema N más 1: para listar 50 socios con sus préstamos, la carga perezosa hace una consulta para los socios y otra por cada socio, 51 en total. Con JOIN FETCH se hace una sola." pie="51 viajes a la base de datos o uno solo." >}}
 
 > [!NOTE]
 > En el mundo profesional casi nadie usa `EntityManager` directamente: **Spring Data JPA** genera los repositorios a partir de interfaces (`List<Juego> findByTituloContaining(String t)`). Pero por debajo es exactamente lo que has visto aquí, y cuando algo va lento o falla, hay que bajar a este nivel.
