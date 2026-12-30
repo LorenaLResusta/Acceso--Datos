@@ -79,6 +79,8 @@ Un **flujo** (*stream*) es un canal por el que pasan datos en un solo sentido. J
 | Flujos de bytes | byte (8 bits) | `InputStream`, `OutputStream` | `FileInputStream`, `BufferedInputStream`, `DataOutputStream`, `ObjectOutputStream` |
 | Flujos de caracteres | `char` (texto) | `Reader`, `Writer` | `FileReader`, `BufferedReader`, `InputStreamReader`, `PrintWriter` |
 
+{{< ilustra id="ud01-bytes-caracteres" alt="La palabra año en un fichero UTF-8 son cuatro bytes: 61, C3, B1 y 6F. Un flujo de bytes entrega cuatro números; un flujo de caracteres junta C3 y B1 y entrega tres letras." pie="La ñ ocupa dos bytes: solo el flujo de caracteres sabe juntarlos." >}}
+
 Los flujos se **encadenan**: uno abre el fichero y otro, por encima, añade un *{{< g "buffer" "buffer" >}}*, convierte a texto o lee tipos primitivos. Es el patrón *{{< g "decorator" "decorator" >}}*.
 
 ```mermaid
@@ -138,6 +140,8 @@ Se lee con `DataInputStream` **en el mismo orden**. Si lees un `int` donde habí
 | **Inconvenientes** | para llegar al registro 10 000 hay que leer los 9 999 anteriores | exige **registros de longitud fija**; insertar en medio obliga a reescribir |
 | **Uso típico** | registros, CSV, exportaciones, *logs* | índices, ficheros de base de datos, cachés |
 
+{{< ilustra id="ud01-secuencial-aleatorio" alt="Cinco registros de 40 bytes. En acceso secuencial, para leer el cuarto hay que pasar por los tres anteriores. En acceso aleatorio se salta directamente a la posición 120, que es 3 por 40." pie="Todos los registros miden lo mismo, así que la posición del cuarto se calcula: 3 × 40 = 120." >}}
+
 Con registros de longitud fija, la posición del registro *n* es `n × tamaño`. Por ejemplo, un socio con `int id` (4 bytes), un nombre de 30 caracteres (60 bytes en UTF-16) y un `boolean activo` (1 byte) ocupa 65 bytes:
 
 ```java
@@ -184,6 +188,8 @@ Es cómodo, pero tiene tres problemas serios: el formato **solo lo entiende Java
 
 > [!CAUTION]
 > No deserialices nunca con `ObjectInputStream` un fichero que venga de fuera (una subida de un usuario, una petición de red). Para intercambiar datos usa formatos de texto como JSON o XML. Si no hay más remedio, limita las clases permitidas con un `ObjectInputFilter`.
+
+{{< ilustra id="ud01-serializar" alt="Un objeto Juego en memoria, con id, título y veces consultado, se convierte en bytes en un fichero y después se reconstruye. El campo transient no se guarda y al volver vale cero." pie="El campo transient se queda por el camino." >}}
 
 {{< practicas "1.4" >}}
 
@@ -261,6 +267,8 @@ while (r.hasNext()) {
     }
 }
 ```
+
+{{< ilustra id="ud01-dom-stax" alt="DOM carga el documento entero en memoria como un árbol y permite ir adelante, atrás y modificarlo. StAX lee etiqueta a etiqueta con un cursor que solo avanza y casi no usa memoria." pie="DOM lo tiene todo a la vista; StAX solo ve la etiqueta por la que va." >}}
 
 ### JAXB
 

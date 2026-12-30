@@ -126,6 +126,8 @@ La aplicación no debe hacer `new JuegoRepositorioJdbc()`: entonces sí conocer�
 
 **Factoría con configuración.** Una clase lee `almacen.properties` y crea la implementación adecuada.
 
+{{< ilustra id="ud06-factoria" alt="La aplicación solo conoce la interfaz JuegoRepositorio. Una factoría lee almacen.properties y crea la implementación que diga: con ficheros, con JDBC o con MongoDB. Cambiar de almacén es cambiar una línea del fichero." pie="La aplicación habla con la interfaz; el fichero de configuración decide quién responde." >}}
+
 ```java
 public static JuegoRepositorio crear(Properties cfg) {
     return switch (cfg.getProperty("almacen.tipo", "h2")) {

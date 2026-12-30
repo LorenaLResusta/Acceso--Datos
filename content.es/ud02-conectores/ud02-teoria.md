@@ -143,6 +143,8 @@ En proyectos reales la estructura no se crea «a mano» en el arranque, sino con
 
 Para insertar, modificar o borrar se usa **siempre** `PreparedStatement`: la sentencia lleva `?` en lugar de los valores y estos se pasan aparte, con su tipo.
 
+{{< ilustra id="ud06-pdo" alt="Si el texto del usuario se pega dentro de la consulta, puede cambiarla y devolver todas las filas. Con una consulta preparada, el texto viaja aparte y se trata siempre como un dato." pie="Con prepare y execute, lo que escribe el usuario nunca se convierte en parte de la orden." >}}
+
 ```java
 String sql = "INSERT INTO socio (nombre, email) VALUES (?, ?)";
 try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -167,6 +169,8 @@ Para muchas filas, agrupa con **lotes** (`addBatch` y `executeBatch`): una sola 
 ## 7. Consultar: `ResultSet`
 
 `executeQuery` devuelve un `ResultSet`, un cursor que apunta **antes** de la primera fila. Cada `next()` avanza una fila y devuelve `false` al terminar. Los valores se leen por nombre o por posición (empezando en 1).
+
+{{< ilustra id="ud02-resultset" alt="El ResultSet empieza antes de la primera fila. Cada next avanza una: primera, segunda, tercera, y devuelve true. Al pasar de la última devuelve false." pie="El cursor empieza antes de la primera fila: sin next() no hay nada que leer." >}}
 
 ```java
 String sql = """
@@ -217,6 +221,8 @@ try (Connection con = ds.getConnection();
 ## 9. Transacciones
 
 Una **transacción** es un grupo de operaciones que se hacen **todas o ninguna**. Prestar un juego implica comprobar que el socio no tiene tres préstamos, comprobar que el juego está libre e insertar el préstamo: si dos personas prestan el mismo juego a la vez, el resultado tiene que seguir siendo correcto. Las transacciones cumplen las propiedades **{{< g "acid" "ACID" >}}**: atomicidad, consistencia, aislamiento y durabilidad.
+
+{{< ilustra id="ud03-transaccion" alt="Se cobran tres plazos y falla el tercero. Sin transacción quedan dos cobrados y uno no. Con transacción, el ROLLBACK deshace los dos primeros y todo queda como al principio." pie="O los tres o ninguno: la transacción no deja cobros a medias." >}}
 
 Por defecto JDBC está en modo **autocommit**: cada sentencia es una transacción. Para agrupar:
 
@@ -292,6 +298,8 @@ DataSource ds = new HikariDataSource(cfg);
 
 try (Connection con = ds.getConnection()) { /* ... */ }   // préstamo y devolución al pool
 ```
+
+{{< ilustra id="ud02-pool" alt="Un pool tiene cuatro conexiones ya abiertas con la base de datos. Dos peticiones usan una cada una. Al hacer close, la conexión no se cierra: vuelve al pool para la siguiente petición." pie="close() devuelve la conexión al pool; no la cierra." >}}
 
 {{< practicas "2.11" >}}
 
